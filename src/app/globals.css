@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* Identidade Villa Val Rosa: Luxo Tropical, Ilustração Botânica & Tipografia Editorial
+   Tons medidos na publicação oficial, logótipo e paleta botânica natural. */
+@theme {
+  --color-ivory: #FAF6EE;      /* creme suave refinado: fundo base */
+  --color-paper: #FCF9F2;      /* papel: cartões, superfícies e campos */
+  --color-sand: #EFE0C2;       /* areia suave: faixas e rodapé */
+  --color-sand-deep: #DCC79E;  /* areia estrutural: linhas e filetes */
+  --color-brass: #B08A3A;      /* dourado do logótipo: detalhes nobres e filetes */
+  --color-gold: #8A5F1C;       /* âmbar queimado: texto de destaque e ligações */
+  --color-gold-hover: #6F4A14; /* âmbar mais escuro: hover de botões dourados */
+  --color-brown: #5E380C;      /* castanho nobre do logótipo: títulos principais */
+  --color-ink: #2E1E0F;        /* castanho profundo: texto corrido e botões */
+  --color-stone: #68553D;      /* castanho suave: texto secundário com alto contraste */
+
+  /* Cores botânicas & tropicais naturais */
+  --color-palm: #223725;       /* verde palma profundo / folhagem tropical nobre */
+  --color-palm-soft: #38513B;  /* verde folhagem suave para detalhes botânicos */
+  --color-palm-faint: #EDF2ED; /* lavagem botânica subtil */
+  --color-terracotta: #A35532; /* argila / terracota africana suave */
+  --color-sunset: #D67A36;     /* pôr do sol dourado quente */
+
+  /* Tons cromáticos e luminosos de sofisticação tipográfica */
+  --color-champagne: #F5E8D0;  /* champagne luminoso para contraste nobre em fundos crepusculares */
+  --color-amber-soft: #A3702C; /* âmbar luminoso para citações e destaques */
+
+  /* Combinação A — Luxury editorial */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-meta: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --content-max: 72rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4rem, 7.5vw, 6.5rem);
+  --reading-width: 68ch;
+  --type-section: clamp(2rem, 4vw, 3.25rem);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    color: var(--color-brown);
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Micro-movimentos lentos e orgânicos (respeitando acessibilidade) */
+@keyframes palmSway {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.4deg) scale(1.008);
+  }
+}
+
+@keyframes birdDrift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -5px);
+  }
+}
+
+.animate-palm-sway {
+  animation: palmSway 10s ease-in-out infinite;
+}
+
+.animate-bird-drift {
+  animation: birdDrift 16s ease-in-out infinite;
+}
+
+.editorial-reading { max-width: var(--reading-width); }
+.editorial-kicker { font: 500 .68rem/1.4 var(--font-meta); letter-spacing: .22em; text-transform: uppercase; }
+.editorial-rule { border-color: rgb(220 199 158 / 75%); }
+
+@media (hover: hover) {
+  .editorial-image img { transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .editorial-image:hover img { transform: scale(1.025); }
+}
+
+/* Entrada temporária da Home: isolada da navegação e da composição original da página. */
+.site-entrance {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #2e1e0f;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(255 242 218 / 88%) 0%, rgb(255 228 198 / 48%) 30%, transparent 63%),
+    linear-gradient(155deg, #a9573b 0%, #d78765 36%, #f0c7a4 70%, #f8ebd8 100%);
+  opacity: 1;
+  transition: opacity 560ms ease;
+}
+
+.site-entrance--leaving { opacity: 0; pointer-events: none; }
+
+.site-entrance__sun {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: clamp(9rem, 30vw, 23rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 42%, #fff3d8 0%, #f5d3ad 54%, #dc9875 100%);
+  box-shadow: 0 0 90px rgb(255 240 207 / 32%);
+  opacity: 0;
+  transform: translate(-50%, 18px) scale(.92);
+  animation: entrance-sun 1050ms 100ms cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.site-entrance__content {
+  position: relative;
+  display: flex;
+  width: min(88vw, 30rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.site-entrance__logo {
+  display: block;
+  width: min(72vw, 20rem);
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgb(46 30 15 / 12%));
+  opacity: 0;
+  transform: scale(.96);
+  animation: entrance-logo 850ms 460ms cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.site-entrance__welcome {
+  margin: 0;
+  color: #4d3023;
+  font-family: var(--font-meta);
+  font-size: clamp(.68rem, 2vw, .82rem);
+  font-weight: 500;
+  letter-spacing: .24em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(7px);
+  animation: entrance-welcome 600ms 1050ms ease forwards;
+}
+
+.site-entrance__skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: .7rem 1rem;
+  border: 1px solid rgb(46 30 15 / 38%);
+  border-radius: 999px;
+  background: rgb(255 248 237 / 36%);
+  color: #2e1e0f;
+  font: 500 .7rem/1 var(--font-meta);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.site-entrance__skip:hover { background: rgb(255 248 237 / 68%); }
+.site-entrance__skip:focus-visible { outline: 2px solid #2e1e0f; outline-offset: 3px; }
+
+@keyframes entrance-sun {
+  to { opacity: .9; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes entrance-logo {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes entrance-welcome {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Acessibilidade para utilizadores com sensibilidade a movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  .animate-palm-sway,
+  .animate-bird-drift {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Gradientes tipográficos editoriais sutis (alta sofisticação, sem saturação excessiva) */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #B08A3A 0%, #D4AF37 45%, #8A5F1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-champagne {
+  background: linear-gradient(135deg, #FAF6EE 10%, #F5E8D0 45%, #B08A3A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sunset {
+  background: linear-gradient(135deg, #5E380C 0%, #8A5F1C 60%, #D67A36 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
