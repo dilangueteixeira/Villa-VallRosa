@@ -46,11 +46,11 @@ Estes são prazos de trabalho para dimensionar exports e cópias; devem ser vali
 
 ## Estado Git desta fase
 
-O ramo local `dev` tem um snapshot limpo preparado. `.env.local`, `.next`, `node_modules` e outros artefactos locais permanecem no computador e estão excluídos do snapshot. O envio ao GitHub ainda não foi concluído; confirmar no GitHub que o repositório está privado antes de publicar o ramo.
+A visibilidade do repositório `Villa-VallRosa` aparece como privada no GitHub Desktop. O ramo `dev` foi sincronizado com `origin`, incluindo o snapshot limpo e este documento. `.env.local`, `.next`, `node_modules` e outros artefactos locais permanecem no computador e não fazem parte do ramo. A versão anterior está preservada apenas como recuperação local.
 
 ## Decisões pendentes
 
 1. Aprovar ou ajustar os prazos propostos, sobretudo o arquivo financeiro e o histórico de auditoria.
 2. Nomear os responsáveis pela cópia local e pela segunda localização protegida.
-3. Confirmar a visibilidade privada do repositório e conseguir publicar o ramo `dev`.
-4. Confirmar no Supabase ativo os utilizadores, funções, RLS e políticas antes de permitir acesso a registos reais.
+3. Confirmar no Supabase ativo os utilizadores, funções, RLS e políticas antes de permitir acesso a registos reais.
+4. Confirmar que as credenciais privilegiadas Supabase e Telegram anteriormente partilhadas foram rodadas e atualizadas nos ambientes necessários.
