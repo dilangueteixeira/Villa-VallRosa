@@ -1,7 +1,7 @@
 # Fase 0 — Acesso, retenção e ponto de recuperação
 
-**Data:** 5 de dezembro de 2026
-**Estado:** proposta operacional para validação pelo responsável do resort. Os prazos abaixo não ativam eliminação automática.
+**Data:** 6 de dezembro de 2026
+**Estado:** prazos aprovados pelo responsável do resort em 6 de dezembro de 2026. A aprovação não ativa eliminação automática.
 
 ## Acesso aos dados
 
@@ -21,11 +21,11 @@ O código prevê `admin` e `staff`, mas o estado de RLS, dos utilizadores e das 
 
 Os módulos de clientes, pagamentos e conversas ainda não estão implementados. Pagamentos, quando adicionados, devem guardar apenas dados operacionais (valor, método, estado, referência e responsáveis pelo registo/verificação), nunca número de cartão, PIN ou credenciais bancárias.
 
-## Prazos de conservação propostos
+## Prazos de conservação aprovados
 
-Estes são prazos de trabalho para dimensionar exports e cópias; devem ser validados pelo responsável do resort e por contabilista/assessoria local antes de se ativar qualquer eliminação. Registos sujeitos a disputa, obrigação legal ou necessidade operacional documentada ficam retidos até essa condição terminar.
+Os prazos abaixo foram aprovados para orientar a implementação. Nenhuma eliminação automática está ativa. Antes de automatizar a eliminação de registos financeiros, validar o prazo com contabilista/assessoria local. Registos sujeitos a disputa, obrigação legal ou necessidade operacional documentada ficam retidos até essa condição terminar.
 
-| Registo/arquivo | Prazo proposto | Ação no fim do prazo |
+| Registo/arquivo | Prazo aprovado | Ação prevista no fim do prazo |
 | --- | --- | --- |
 | Pedidos expirados ou rejeitados sem reserva | 90 dias após o estado final | Apagar ou anonimizar dados de contacto, se não houver disputa. |
 | Dados de contacto associados a uma reserva concluída/cancelada | 24 meses após o fim da estadia ou cancelamento | Apagar ou anonimizar o que já não seja necessário; preservar referências não identificáveis necessárias ao histórico. |
@@ -39,7 +39,7 @@ Estes são prazos de trabalho para dimensionar exports e cópias; devem ser vali
 ## Cópias e recuperação
 
 - O Git guarda código, documentação e migrações; nunca guarda `.env.local`, credenciais, exports de clientes ou dumps da base de dados.
-- Manter pelo menos uma cópia cifrada no computador designado e uma segunda cópia numa localização protegida e independente.
+- Manter pelo menos uma cópia cifrada no computador designado e uma segunda cópia numa localização protegida e independente. O destino escolhido para a segunda cópia é o OneDrive; a cópia cifrada ainda não foi colocada lá.
 - Restringir a segunda localização a dois responsáveis nomeados pelo resort; retirar o acesso quando deixarem essa função.
 - A cópia só é considerada válida depois de se confirmar o ficheiro, a data, o tamanho, a cifragem e o sucesso de um exercício de restauro.
 - Exports semanais devem ser gerados por utilizador autorizado, incluir intervalo e hora de geração e ser organizados para consulta/impressão. Guardar a password/chave de cifragem separadamente do ficheiro.
@@ -48,9 +48,8 @@ Estes são prazos de trabalho para dimensionar exports e cópias; devem ser vali
 
 A visibilidade do repositório `Villa-VallRosa` aparece como privada no GitHub Desktop. O ramo `dev` foi sincronizado com `origin`, incluindo o snapshot limpo e este documento. `.env.local`, `.next`, `node_modules` e outros artefactos locais permanecem no computador e não fazem parte do ramo. A versão anterior está preservada apenas como recuperação local.
 
-## Decisões pendentes
+## Decisões e validações pendentes
 
-1. Aprovar ou ajustar os prazos propostos, sobretudo o arquivo financeiro e o histórico de auditoria.
-2. Nomear os responsáveis pela cópia local e pela segunda localização protegida.
-3. Confirmar no Supabase ativo os utilizadores, funções, RLS e políticas antes de permitir acesso a registos reais.
-4. Confirmar que as credenciais privilegiadas Supabase e Telegram anteriormente partilhadas foram rodadas e atualizadas nos ambientes necessários.
+1. Nomear os responsáveis pela cópia local e pelo OneDrive.
+2. Confirmar no Supabase ativo os utilizadores, funções, RLS e políticas antes de permitir acesso a registos reais.
+3. Confirmar que as credenciais privilegiadas Supabase e Telegram anteriormente partilhadas foram rodadas e atualizadas nos ambientes necessários.
