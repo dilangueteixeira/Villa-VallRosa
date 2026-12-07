@@ -47,5 +47,6 @@ Aplicar a rotação aprovada na Fase 0: cópias diárias por 7 dias, semanais po
 - Credencial de base de dados: não encontrada no ambiente nem no `.env.local`; não foi impressa nem copiada.
 - Cifragem do disco local: o utilizador confirmou `used space only encrypted, protection on`; a chamada de verificação deste ambiente não tem privilégios de administrador.
 - Rotina local preparada em `scripts/backup-phase1.ps1`; não foi executada porque exige a introdução da password da base de dados e frase secreta diretamente nos prompts locais.
+- Tentativa de 7 de dezembro: a ligação local do projeto terminou, mas a password da base foi submetida vazia; o script parou antes de criar dumps. A pasta temporária foi limpa e não houve cópia para o OneDrive. Os metadados gerados pela ligação Supabase permanecem locais e estão agora excluídos do Git.
 - Nenhum dump SQL com dados pessoais foi criado nesta execução.
 - Nenhum arquivo não cifrado foi copiado para o OneDrive.

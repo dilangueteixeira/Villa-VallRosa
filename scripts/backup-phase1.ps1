@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$ProjectRef = 'vqitkzqoqibxbdxpoaiv',
     [string]$LocalBackupRoot = '',
@@ -88,10 +88,11 @@ try {
         throw 'A ligação local à base Supabase falhou.'
     }
 
-    $secureDbPassword = Read-Host 'Password da base Supabase (entrada local, não será gravada em ficheiro)' -AsSecureString
+    Write-Host 'A seguir, escreve a password da base. A prompt segura não mostra caracteres nem asteriscos.'
+    $secureDbPassword = Read-Host 'Password da base Supabase' -AsSecureString
     if ($secureDbPassword.Length -eq 0) {
         $secureDbPassword.Dispose()
-        throw 'A password da base de dados é necessária para criar os dumps.'
+        throw 'A password chegou vazia. Esta prompt não mostra caracteres nem asteriscos; escreve a password e prime Enter.'
     }
     $passwordPointer = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureDbPassword)
     $dbPassword = [System.Runtime.InteropServices.Marshal]::PtrToStringBSTR($passwordPointer)
