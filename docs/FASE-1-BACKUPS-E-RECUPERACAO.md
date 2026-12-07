@@ -2,7 +2,7 @@
 
 **Data de atualização:** 7 de dezembro de 2026
 
-**Estado:** em curso. A cópia local do código foi criada. O utilizador confirmou que o disco C: está cifrado com `Protection On` (used-space-only); o dump e a cópia cifrada aguardam a execução local da rotina, que solicita as credenciais nos prompts do Supabase e do GPG.
+**Estado:** pendente por decisão do utilizador. O primeiro backup integral será feito quando o site estiver pronto para receber clientes. A cópia local do código foi criada; ainda não foi gerado dump da base de dados nem cópia cifrada no OneDrive. O utilizador confirmou que o disco C: está cifrado com `Protection On` (used-space-only).
 
 ## Destinos
 

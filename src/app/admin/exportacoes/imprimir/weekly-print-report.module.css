@@ -1,0 +1,158 @@
+.page {
+  min-height: 100vh;
+  padding: 24px;
+  background: #f5f0e5;
+  color: #302316;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1440px;
+  margin: 0 auto 18px;
+}
+
+.backLink,
+.printButton {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c9b99b;
+  border-radius: 4px;
+  padding: 9px 14px;
+  color: #493820;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.printButton {
+  border-color: #244734;
+  background: #244734;
+  color: #fff;
+  cursor: pointer;
+}
+
+.printButton:disabled {
+  cursor: wait;
+  opacity: .5;
+}
+
+.state,
+.error {
+  max-width: 900px;
+  margin: 56px auto;
+  border: 1px solid #d5c7ac;
+  background: #fffdf8;
+  padding: 24px;
+}
+
+.error h1 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 24px; }
+.error a { display: inline-block; margin-top: 12px; color: #244734; }
+
+.report {
+  max-width: 1440px;
+  margin: 0 auto;
+  border: 1px solid #d5c7ac;
+  background: #fffdf8;
+  padding: 34px;
+}
+
+.reportHeader,
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand,
+.kicker {
+  margin: 0;
+  color: #96743e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.reportHeader h1 {
+  margin: 5px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.range,
+.generated,
+.sectionHeading > span {
+  color: #756d60;
+  font-size: 11px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 32px;
+}
+
+.summaryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 2px solid #b69a62;
+  background: #f7f3e9;
+  padding: 10px 12px;
+}
+
+.summaryItem span { color: #6f6658; font-size: 11px; }
+.summaryItem strong { color: #244734; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+
+.section { margin-top: 30px; }
+.sectionHeading { margin-bottom: 12px; }
+.sectionHeading h2 { margin: 4px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 400; }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 10px; line-height: 1.45; }
+.table th,
+.table td { border: 1px solid #ded5c5; padding: 7px 8px; text-align: left; vertical-align: top; }
+.table th { background: #f0eadc; color: #5d5549; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+.table td strong { color: #352a1e; }
+.code { color: #244734; font-weight: 700; white-space: nowrap; }
+.details { overflow-wrap: anywhere; min-width: 180px; }
+.empty { border: 1px solid #ded5c5; padding: 18px; color: #756d60; font-size: 12px; }
+.notes { margin-top: 12px; border-left: 2px solid #b69a62; padding-left: 12px; font-size: 10px; line-height: 1.5; }
+.notes h3 { margin: 0 0 6px; font-size: 10px; text-transform: uppercase; }
+.notes p { margin: 4px 0; }
+.footer { margin-top: 30px; border-top: 1px solid #ded5c5; padding-top: 10px; color: #756d60; font-size: 9px; }
+
+@media (max-width: 760px) {
+  .page { padding: 12px; }
+  .report { padding: 20px 14px; }
+  .reportHeader,
+  .sectionHeading { align-items: flex-start; flex-direction: column; }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summaryItem:last-child { grid-column: 1 / -1; }
+}
+
+@page { size: A4 landscape; margin: 12mm; }
+
+@media print {
+  .page { min-height: auto; padding: 0; background: #fff; }
+  .toolbar { display: none; }
+  .report { max-width: none; border: 0; padding: 0; }
+  .reportHeader { break-inside: avoid; }
+  .summary { margin: 16px 0 22px; }
+  .section { break-before: auto; }
+  .sectionHeading { break-after: avoid; }
+  .tableWrap { overflow: visible; }
+  .table { font-size: 8px; }
+  .table th, .table td { padding: 5px 6px; }
+  .table thead { display: table-header-group; }
+  .table tr { break-inside: avoid; }
+  .empty, .notes, .footer { break-inside: avoid; }
+}
