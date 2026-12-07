@@ -18,15 +18,15 @@ export const en: Dictionary = {
     intro: "In Zango 2, a pool, restaurant, bar and rooms come together for different moments throughout the day.",
     heroCtaBook: "Check availability",
     heroCtaRooms: "View rooms & rates",
-    heroPhotoCaption: "Pool at sunset · Villa Val Rosa Resort",
+    heroPhotoCaption: "Pool at sunset · Villa ValRosa Resort",
     directContact: "Direct inquiry",
     stats: [
       { value: "Pool", label: "Open-air" },
-      { value: "Restaurant", label: "12:00–23:00" },
+      { value: "Restaurant", label: "07:30–22:30" },
       { value: "Rooms", label: "Check availability" },
       { value: "Stays", label: "2h · overnight · 24h" },
     ],
-    welcomeBadge: "Villa Val Rosa · Zango 2",
+    welcomeBadge: "Villa ValRosa · Zango 2",
     welcomeTitle: "One resort, different rhythms through the day",
     welcomeSubtitle: "Pool, restaurant, bar and rooms at one address.",
     // Describes only the spaces and services listed in the resort information.
@@ -50,7 +50,7 @@ export const en: Dictionary = {
       restaurant: {
         tag: "Angolan & international cuisine",
         title: "Restaurant",
-        text: "Angolan and international cuisine, including a dish of the day. The restaurant is open from 12:00 to 23:00.",
+        text: "Angolan and international cuisine, including a dish of the day. The restaurant is open from 07:30 to 22:30.",
         cta: "Discover the restaurant",
       },
       rooms: {
@@ -83,12 +83,12 @@ export const en: Dictionary = {
       },
       {
         slug: "24h",
-        badge: "Most Popular · Includes Breakfast",
+        badge: "Includes Breakfast & Free Pool Access",
         title: "24-Hour Stay",
         price: "25,000 Kz",
         hours: "12:00 to 12:00 (next day)",
-        desc: "The complete resort experience: afternoon poolside leisure, overnight stay, and breakfast to start the morning.",
-        features: ["Breakfast included", "Check-in at 12:00", "Check-out at 12:00 the following day"],
+        desc: "A stay from 12:00 to 12:00 the following day, with breakfast and free pool access during pool opening hours.",
+        features: ["Breakfast included", "Free pool access", "Check-in at 12:00", "Check-out at 12:00 the following day"],
         cta: "Request 24h stay",
       },
       {
@@ -106,7 +106,7 @@ export const en: Dictionary = {
     tariffCtaBook: "Go to booking form",
     tariffCtaWhatsapp: "Inquire on WhatsApp",
     locationBadge: "Location & Contacts",
-    locationTitle: "Visit Villa Val Rosa in Zango 2",
+    locationTitle: "Visit Villa ValRosa in Zango 2",
     locationText: "Convenient, accessible location in Zona Industrial do Zango 2, Luanda. We look forward to welcoming you.",
     highlightsTitle: "What you will find at the resort",
     highlights: [
@@ -119,18 +119,18 @@ export const en: Dictionary = {
   resort: {
     title: "The Resort", intro: "Pool, table, garden and rest in Zango 2.",
     sections: [
-      { title: "The idea", text: "In Zango 2, Villa Val Rosa brings together a pool, restaurant, bar, garden, event areas and rooms. The proposal is simple: a place to swim, eat, spend time together and rest, at each visitor's own pace." },
-      { title: "The spaces", text: "The open-air pool, bar and restaurant give the resort different uses throughout the day. Room availability can be checked by date on the website." },
+      { title: "The idea", text: "In Zango 2, Villa ValRosa brings together a pool, restaurant, bar, garden, event areas and rooms. The restaurant is open from 07:30 to 22:30; the daytime pool runs from 08:00 to 18:00 and the night pool from 18:00 to 22:30." },
+      { title: "Hours and stays", text: "General access to the resort ends at 22:30. After that, only guests with a paid stay may remain. The 24-hour stay starts at 12:00 and ends at 12:00 the following day, with free pool access during pool opening hours." },
     ],
     locationTitle: "Location", locationText: "The resort is in the Zona Industrial do Zango 2, behind the Sonangol petrol station, in Luanda, Angola. See the map on the contact page.",
     featuresTitle: "Services and spaces",
-    features: ["Parking", "Security", "Event spaces", "Garden", "Reception from 08:00 to 23:00"],
+    features: ["Parking", "Security", "Event spaces", "Garden", "Restaurant: 07:30–22:30", "General resort closing: 22:30"],
   },
   pool: {
     title: "Pool", intro: "Water, garden and natural light at the heart of the resort.",
-    body: "The pool opens onto the garden and palm trees. There is also a children's pool, and admission is available to visitors not staying at the resort.",
+    body: "The daytime pool is open from 08:00 to 18:00. From 18:00, it becomes the night pool and stays open until 22:30. After the resort's general closing time at 22:30, only guests with a paid stay may remain. The 24-hour stay includes free pool access during pool opening hours.",
     galleryTitle: "Gallery", infoTitle: "Information",
-    rows: [["Opening hours", "09:00 – 23:00"], ["Access for non-guests", "Open to people not staying at the resort"], ["Entry for non-guests", "Adult 5,000 Kz \u00b7 Child 3,000 Kz"], ["Lifeguard", "No lifeguard"]],
+    rows: [["Daytime pool", "08:00 – 18:00"], ["Night pool", "18:00 – 22:30"], ["Access after 22:30", "Paid-stay guests only"], ["Visitor admission", "Adult 5,000 Kz · Child 3,000 Kz"], ["24-hour stay access", "Free during pool opening hours"]],
     sections: [
       { title: "Recommendations", text: "We recommend bringing a towel and water." },
       { title: "Children", text: "Children must use only the children's pool, always supervised by their parents." },
@@ -138,22 +138,22 @@ export const en: Dictionary = {
   },
   bar: {
     title: "Bar", intro: "Drinks and an open-air terrace beside the pool.",
-    body: "The bar serves beers, spirits and draught beers, from 08:00 to 23:00.",
+    body: "The bar serves beers, spirits and draught beers, from 08:00 to 22:30.",
     galleryTitle: "The space", infoTitle: "Information",
-    rows: [["Opening hours", "08:00 – 23:00"], ["Drinks", "Beers, spirits and draught beers"]],
+    rows: [["Opening hours", "08:00 – 22:30"], ["Drinks", "Beers, spirits and draught beers"]],
     sections: [
-      { title: "After Work", text: "Every Friday, from 17:00 to 23:00, with a DJ set by Pirron and Jerónimo and special drinks. Free entry." },
+      { title: "After Work", text: "Every Friday, from 17:00 to 22:30, with a DJ set by Pirron and Jerónimo and special drinks. Free entry." },
       { title: "Homemade chouriço and two draught beers", text: "On Fridays, when you buy a homemade chouriço you get two glasses of draught beer." },
     ],
-    illustrativeNote: "Illustrative images. Drinks served may vary.", infoMessage: "Hello! I would like more information about the bar at Villa Val Rosa.",
+    illustrativeNote: "Illustrative images. Drinks served may vary.", infoMessage: "Hello! I would like more information about the bar at Villa ValRosa.",
   },
   restaurant: {
     title: "Restaurant", intro: "Angolan and international cuisine, served in Zango 2.",
-    body: "Angolan and international dishes, including a dish of the day. Service from 12:00 to 23:00.",
+    body: "Angolan and international dishes, including a dish of the day. Service from 07:30 to 22:30.",
     galleryTitle: "Gallery", infoTitle: "Opening information",
-    rows: [["Opening hours", "12:00 – 23:00"], ["Cuisine", "International and Angolan"], ["Table reservations", "Via WhatsApp"]],
+    rows: [["Opening hours", "07:30 – 22:30"], ["Cuisine", "International and Angolan"], ["Table reservations", "Via WhatsApp"]],
     sections: [{ title: "Dish of the day", text: "Ask the team about today's selection. The menu also lists dishes and drinks." }],
-    reserveLabel: "Book a table on WhatsApp", reserveMessage: "Hello! I would like to book a table at the Villa Val Rosa restaurant.",
+    reserveLabel: "Book a table on WhatsApp", reserveMessage: "Hello! I would like to book a table at the Villa ValRosa restaurant.",
   },
   menuPage: { title: "Menu", intro: "Food and drinks from the restaurant and the bar.", restaurantTitle: "Restaurant", barTitle: "Bar", jump: "Jump to", note: "Availability is subject to confirmation. If in doubt, ask the team." },
   tariff: {
@@ -176,10 +176,10 @@ export const en: Dictionary = {
     submit: "Send request",
   },
   contact: {
-    title: "Contact", intro: "Get in touch with the Villa Val Rosa team.",
-    receptionHours: "08:00 – 23:00", labels: { address: "Address", plusCode: "Plus code", social: "Social media", reception: "Reception", phone: "Phone", whatsapp: "WhatsApp", email: "Email" },
+    title: "Contact", intro: "Get in touch with the Villa ValRosa team.",
+    receptionHours: "08:00 – 22:30", labels: { address: "Address", plusCode: "Plus code", social: "Social media", reception: "Reception", phone: "Phone", whatsapp: "WhatsApp", email: "Email" },
     callUs: "Call", whatsappUs: "Message on WhatsApp", emailUs: "Send an email",
-    mapTitle: "Getting here", mapFrame: "Map of the Villa Val Rosa Resort location", openMap: "Open in Google Maps",
+    mapTitle: "Getting here", mapFrame: "Map of the Villa ValRosa Resort location", openMap: "Open in Google Maps",
   },
   partners: {
     kicker: "Trusted Partnerships",

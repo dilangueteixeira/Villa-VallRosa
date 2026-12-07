@@ -71,7 +71,7 @@ export function MobileNav({
           {/* Kicker editorial no topo do menu */}
           <div className="pb-3 border-b border-sand-deep/30">
             <span className="text-[10px] uppercase tracking-[0.28em] font-meta text-stone font-semibold">
-              {locale === "en" ? "Explore Villa Val Rosa" : "Explorar Villa Val Rosa"}
+              {locale === "en" ? "Explore Villa ValRosa" : "Explorar Villa ValRosa"}
             </span>
           </div>
 

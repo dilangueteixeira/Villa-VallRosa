@@ -132,7 +132,7 @@ export function GalleryLightbox({
 
         {/* Marca central discreta */}
         <div className="hidden md:flex items-center gap-2 text-ivory/50 text-xs font-meta uppercase tracking-[0.25em]">
-          <span>Villa Val Rosa</span>
+          <span>Villa ValRosa</span>
           <span className="text-brass/60">·</span>
           <span>Resort</span>
         </div>

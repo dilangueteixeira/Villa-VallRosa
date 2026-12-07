@@ -609,7 +609,7 @@ function BarGalleryLayout({
             </p>
             <p className="text-xs sm:text-sm text-stone font-sans leading-relaxed">
               {locale === "en"
-                ? "The bar is the social heart of Villa Val Rosa: open-air tables, ambient lighting, and poolside relaxation."
+                ? "The bar is the social heart of Villa ValRosa: open-air tables, ambient lighting, and poolside relaxation."
                 : "O bar é o ponto de encontro do resort: mesas ao ar livre com vista para a piscina, iluminação acolhedora e momentos descontraídos."}
             </p>
           </div>

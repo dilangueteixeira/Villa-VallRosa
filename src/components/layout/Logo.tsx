@@ -32,7 +32,7 @@ export function Logo({
           className={size === "header" ? "h-[3.25rem] sm:h-[3.75rem] md:h-[4.25rem] w-auto object-contain" : "h-20 sm:h-24 w-auto object-contain"}
         />
       ) : (
-        <span className="font-serif text-2xl tracking-wide text-ink">Villa Val Rosa</span>
+        <span className="font-serif text-2xl tracking-wide text-ink">Villa ValRosa</span>
       )}
     </Link>
   );

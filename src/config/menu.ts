@@ -12,36 +12,35 @@ const l = (pt: string, en: string): L => ({ pt, en });
 const it = (name: string, priceKz: number, note?: L): MenuItem => ({ name, priceKz, note });
 const cat = (slug: string, pt: string, en: string, items: MenuItem[]): MenuCategory => ({ slug, title: l(pt, en), items });
 
-const grelhados = l(
-  "Arroz, batata frita, couve mineira, feij\u00e3o preto, farofa e banana frita",
-  "Rice, fries, collard greens, black beans, farofa and fried banana",
-);
-
 export const menuSections: MenuSection[] = [
   {
     slug: "restaurante",
     categories: [
       cat("entradas", "Entradas", "Starters", [
         it("Caldo de Marisco", 7000), it("Pica Pau", 7000), it("Tiras de Carne", 7000), it("Choco Panado", 7000),
-        it("Peixe Molho Escabeche", 5000), it("Dobradinha", 4950), it("Frango a Passarinho", 4950),
+        it("Peixe Molho Escabeche", 5000), it("Caldo de Peixe", 5000), it("Dobradinha", 4950), it("Frango a Passarinho", 4950),
         it("Chouri\u00e7o Caseiro", 4950), it("Sopa do Dia", 2500), it("Caldo Verde", 2500),
       ]),
       cat("peixe", "Menu Peixe", "Fish menu", [
-        it("Caldo de peixe", 5000),
-        it("Choco grelhado à moda da casa", 9970, l("Batata cozida, legumes salteados e vinagrete", "Boiled potato, saut\u00e9ed vegetables and vinaigrette")),
-        it("Mufete na brasa", 7980, l("Opções de peixe: Choco, Carapau ou Bacalhau. Acompanha batata doce, mandioca, feijão de óleo de palma e vinagrete.", "Fish options: Choco, Carapau or Bacalhau. Served with sweet potato, cassava, palm-oil beans and vinaigrette.")),
-        it("Funge de Peixe Grelhado", 7650, l("Op\u00e7\u00f5es de peixe: bacalhau, xhopa, carapau", "Fish options: bacalhau, xhopa, carapau")),
-        it("Filete de Peixe", 6980),
+        it("Choco grelhado à moda Villa ValRosa", 9970, l("Legumes salteados com batata, banana e vinagrete.", "Sautéed vegetables with potato, banana and vinaigrette.")),
+        it("Mufete na brasa", 7980, l("Feijão de óleo palma, mandioca, banana e vinagrete. Opções de peixe: chopa / carapau / bacalhau.", "Palm-oil beans, cassava, banana and vinaigrette. Fish options: chopa, carapau or bacalhau.")),
+        it("Posta de corvina grelhada", 7650, l("Quitutes da terra e legumes salteados.", "Local sides and sautéed vegetables.")),
+        it("Filete de peixe", 6890, l("Arroz de feijão malandro", "Rice with malandro-style beans.")),
       ]),
       cat("carne", "Menu Carne", "Meat menu", [
-        it("Grelhada mista 4 Pax", 25000, l("Entremeadas, arroz, feijão preto, banana e batata frita", "Pork belly strips, rice, black beans, banana and fries")),
-        it("Picanha na brasa", 14600, l("Arroz, couve mineira, feijão preto e farofa", "Rice, couve mineira, black beans and farofa")),
-        it("Frango no churrasco", 8960, grelhados),
-        it("Entremeadas na brasa", 8960, grelhados),
-        it("Bitoque", 8000, l("Arroz, batata frita, ovo estrelado e salada", "Rice, fries, fried egg and salad")),
+        it("Grelhada mista 4 Pax", 25000, l("Entrecosto, Entremeadas, Febras, Frango, Vazia, Linguiça e chouriço com molho da casa. Arroz, Feijão preto com banana e batata frita.", "Pork ribs, pork belly, pork loin, chicken, beef flank, sausage and chouriço with house sauce. Rice, black beans with banana and fries.")),
+        it("Picanha na brasa", 14600, l("Feijão preto, Batata frita, farofa, couve mineira e vinagrete.", "Black beans, fries, farofa, couve mineira and vinaigrette.")),
+        it("Bife com molho de pimentos", 12000, l("Bife de lombo, Arroz, batata frita, molho de pimentos.", "Loin steak, rice, fries and pepper sauce.")),
+        it("Espetada mista de carne", 12000, l("Carne de vitela, Carne de porco, batata frita, tomate e cebola.", "Veal, pork, fries, tomato and onion.")),
+        it("Bife da vazia a moda villa valrosa", 9895, l("Arroz de açafrao, batata chips, ovo estrelado, bacon e queijo.", "Saffron rice, potato chips, fried egg, bacon and cheese.")),
+        it("Bife de frango na chapa", 9000, l("Peito de frango, Arroz xau xau, batatas fritas e salada, molho de alho/ molho de cogumelos e natas.", "Chicken breast, fried rice, fries and salad, garlic sauce or creamy mushroom sauce.")),
+        it("Frango churrasco", 8960, l("Arroz, batata frita, salada e molho vinagrete.", "Rice, fries, salad and vinaigrette sauce.")),
+        it("Entrecosto na brasa", 8960, l("Arroz, feijão preto, batata frita, salada e molho vinagrete.", "Rice, black beans, fries, salad and vinaigrette sauce.")),
+        it("Bitoque", 8000, l("Arroz branco, batata frita, salada e molho vinagrete.", "White rice, fries, salad and vinaigrette sauce.")),
+        it("Entremeada na brasa", 8960, l("Arroz de feijao, batata frita salada", "Rice with beans, fries and salad.")),
         it("Peito alto", 7850),
-        it("Massa com todos", 7500, l("Misto de carnes e legumes: chispe, carne, chouri\u00e7o, legumes e feij\u00e3o", "Mixed meats and vegetables: pig's trotter, meat, chouri\u00e7o, vegetables and beans")),
-        it("Funge de Galinha de Muamba", 7500),
+        it("Massa com todos", 7500, l("Misto de carnes com todos", "Mixed meats with all accompaniments.")),
+        it("Galinha de Muamba", 7500),
       ]),
       cat("pizzas", "Pizzas", "Pizzas", [
         it("Pizza de Carne Grande", 9000), it("Pizza de Frango Grande", 8000), it("Pizza de Carne M\u00e9dia", 7000), it("Pizza de Frango M\u00e9dia", 6000),
@@ -49,7 +48,7 @@ export const menuSections: MenuSection[] = [
       cat("pratos", "Pratos", "Dishes", [it("Prego no Prato", 7000), it("Bifana no Prato", 6500)]),
       cat("hamburgueres", "Hamb\u00fargueres", "Burgers", [it("Hamb\u00farguer de Carne", 4000), it("Hamb\u00farguer de Frango", 3000)]),
       cat("faitas", "Faitas", "Faitas", [it("Faita de Carne", 4000), it("Faita de Frango", 3500)]),
-      cat("sobremesas", "Sobremesas", "Desserts", [it("Mousse de Maracuj\u00e1", 3000), it("Gelado", 2500)]),
+      cat("sobremesas", "Sobremesas", "Desserts", [it("Bolo de pudim", 2500), it("Bolo de chocolate", 2500)]),
     ],
   },
   {

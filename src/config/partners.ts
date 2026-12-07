@@ -7,7 +7,7 @@ export interface PartnerLogo {
 }
 
 /**
- * Logótipos das parcerias oficiais do Villa Val Rosa Resort.
+ * Logótipos das parcerias oficiais do Villa ValRosa Resort.
  * Ficheiros organizados dentro de public/parcerias/ com proporção preservada.
  */
 export const partnerLogos: PartnerLogo[] = [
@@ -17,13 +17,6 @@ export const partnerLogos: PartnerLogo[] = [
     alt: "Cuca Cerveja",
     width: 1536,
     height: 1024,
-  },
-  {
-    name: "Red Bull",
-    src: "/parcerias/R.png",
-    alt: "Red Bull",
-    width: 3840,
-    height: 2160,
   },
   {
     name: "MenLand Construction",

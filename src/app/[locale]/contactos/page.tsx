@@ -98,7 +98,7 @@ export default async function Contact({
           </div>
 
           <div className="md:col-span-6 md:col-start-7 md:pt-16">
-            <p className="mb-3 font-meta text-[11px] uppercase tracking-[0.22em] text-gold">Villa Val Rosa Resort</p>
+            <p className="mb-3 font-meta text-[11px] uppercase tracking-[0.22em] text-gold">Villa ValRosa Resort</p>
             <h2 className="font-serif text-4xl text-brown font-medium mb-5 sm:text-5xl">
               {c.mapTitle}
             </h2>

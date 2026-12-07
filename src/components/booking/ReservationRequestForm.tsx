@@ -40,6 +40,7 @@ export function ReservationRequestForm({ locale, rooms, initialRoomId }: { local
   const [status, setStatus] = useState("");
   const [checking, setChecking] = useState(false);
   const [sending, setSending] = useState(false);
+  const [requestKey, setRequestKey] = useState("");
   const selectedRoom = availableRooms.find(room => room.id === roomId);
   const selectedMode = stayModes.find(item => item.slug === mode)!;
   const nights = Math.max(1, Math.round((Date.parse(`${departure}T12:00:00Z`) - Date.parse(`${arrival}T12:00:00Z`)) / 86400000));
@@ -54,6 +55,7 @@ export function ReservationRequestForm({ locale, rooms, initialRoomId }: { local
     setAvailability("idle");
     setAvailabilityMessage("");
     setStatus("");
+    setRequestKey("");
   }
 
   function getStayRange() {
@@ -104,8 +106,10 @@ export function ReservationRequestForm({ locale, rooms, initialRoomId }: { local
     const guestPhone = String(data.get("guestPhone") ?? "").trim();
     if (!guestName || !guestPhone) { setStatus(words.required); return; }
     setSending(true); setStatus("");
+    const idempotencyKey = requestKey || crypto.randomUUID();
+    setRequestKey(idempotencyKey);
     try {
-      const response = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId, startAt, ...(endAt ? { endAt } : {}), stayMode: mode, guestCount: Number(guests), guestName, guestPhone, guestEmail: data.get("guestEmail"), guestNotes: data.get("guestNotes") }) });
+      const response = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestKey: idempotencyKey, roomId, startAt, ...(endAt ? { endAt } : {}), stayMode: mode, guestCount: Number(guests), guestName, guestPhone, guestEmail: data.get("guestEmail"), guestNotes: data.get("guestNotes") }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       setStatus(`${words.success} ${english ? "Request code" : "Código do pedido"}: ${result.bookingCode}`);
@@ -133,10 +137,11 @@ export function ReservationRequestForm({ locale, rooms, initialRoomId }: { local
 
     {step === 1 && <form onSubmit={checkAvailability} className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.mode}<select value={mode} onChange={event => { setMode(event.target.value); clearAvailability(); }} className={field}>{[...stayModes].sort((a,b) => a.priceKz-b.priceKz).map(item => <option key={item.slug} value={item.slug}>{item.name[locale]}</option>)}</select></label>
+        <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.mode}<select name="stayMode" value={mode} onChange={event => { setMode(event.target.value); clearAvailability(); }} className={field}>{[...stayModes].sort((a,b) => a.priceKz-b.priceKz).map(item => <option key={item.slug} value={item.slug}>{item.name[locale]}</option>)}</select></label>
         <div className="sm:col-span-2"><DateRangeCalendar locale={locale} arrival={arrival} departure={departure} guests={Number(guests)} onChange={(nextArrival, nextDeparture) => { setArrival(nextArrival); setDeparture(nextDeparture ?? plusDays(nextArrival, 1)); clearAvailability(); }} title={english ? "Choose your dates" : "Escolha as datas"} fullyBooked={english ? "Fully booked" : "Sem quartos"} someBooked={english ? "Some rooms occupied" : "Alguns quartos ocupados"} free={english ? "Rooms available" : "Quartos disponíveis"} checkInLabel={words.arrival} checkOutLabel={words.departure} range={mode === "24h"}/></div>
-        {mode === "2h" ? <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.time}<input required type="time" value={startTime} onChange={event => { setStartTime(event.target.value); clearAvailability(); }} className={field}/><span className="mt-1 block text-xs normal-case tracking-normal text-stone">{english ? "The stay ends two hours after check-in." : "A estadia termina duas horas após a entrada."}</span></label> : mode === "noturna" ? <div className="flex items-end pb-3 text-sm text-stone">22:00 — 08:00 {english ? "the following day" : "do dia seguinte"}</div> : null}
-        <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.guests}<input required type="number" min={1} max={selectedRoom?.capacity ?? 20} value={guests} onChange={event => { setGuests(event.target.value); clearAvailability(); }} className={field}/></label>
+        {mode === "24h" && <p className="-mt-3 text-xs text-stone sm:col-span-2">{english ? "Check-in is at 12:00 and check-out is at 12:00 on the selected departure date." : "A entrada é às 12:00 e a saída às 12:00 na data de saída selecionada."}</p>}
+        {mode === "2h" ? <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.time}<input name="startTime" required type="time" value={startTime} onChange={event => { setStartTime(event.target.value); clearAvailability(); }} className={field}/><span className="mt-1 block text-xs normal-case tracking-normal text-stone">{english ? "The stay ends two hours after check-in." : "A estadia termina duas horas após a entrada."}</span></label> : mode === "noturna" ? <div className="flex items-end pb-3 text-sm text-stone">22:00 — 08:00 {english ? "the following day" : "do dia seguinte"}</div> : null}
+        <label className="text-xs font-meta font-medium uppercase tracking-wider text-brown">{words.guests}<input name="guestCount" required type="number" min={1} max={selectedRoom?.capacity ?? 20} value={guests} onChange={event => { setGuests(event.target.value); clearAvailability(); }} className={field}/></label>
       </div>
       <div className="border-y border-sand-deep py-4"><p className="text-xs font-meta uppercase tracking-wider text-stone">{words.total}</p><p className="mt-1 font-serif text-2xl text-gold">{formatKz(price, locale)}{mode === "24h" && <span className="ml-2 font-sans text-xs text-stone">· {nights} {english ? (nights === 1 ? "day" : "days") : (nights === 1 ? "dia" : "dias")}</span>}</p>{mode === "24h" && <p className="mt-1 text-xs text-stone">{formatKz(selectedMode.priceKz, locale)} {words.rate}</p>}</div>
       <button disabled={checking} className="min-h-12 rounded-xs bg-ink px-6 text-xs font-meta font-medium uppercase tracking-wider text-ivory transition hover:bg-palm disabled:opacity-50">{checking ? words.checking : words.check}</button>
@@ -145,9 +150,9 @@ export function ReservationRequestForm({ locale, rooms, initialRoomId }: { local
     </form>}
 
     {step === 2 && <div className="space-y-6">
-      <div className="border-b border-sand-deep pb-4"><p className="font-meta text-xs uppercase tracking-wider text-gold">{words.selected}</p><p className="mt-2 text-sm text-stone">{selectedMode.name[locale]} · {arrival}{mode === "24h" ? ` — ${departure}` : mode === "noturna" ? " · 22:00 — 08:00" : ` · ${startTime}`}</p><p className="mt-1 font-serif text-xl text-gold">{formatKz(price, locale)}</p></div>
+      <div className="border-b border-sand-deep pb-4"><p className="font-meta text-xs uppercase tracking-wider text-gold">{words.selected}</p><p className="mt-2 text-sm text-stone">{selectedMode.name[locale]} · {mode === "24h" ? `${arrival} 12:00 — ${departure} 12:00` : `${arrival}${mode === "noturna" ? " · 22:00 — 08:00" : ` · ${startTime}`}`}</p><p className="mt-1 font-serif text-xl text-gold">{formatKz(price, locale)}</p></div>
       <button type="button" onClick={() => { setStep(1); setStatus(""); }} className="text-sm text-gold underline underline-offset-4">{words.back}</button>
-      <form onSubmit={submit} className="space-y-5">
+      <form onSubmit={submit} onChange={() => setRequestKey("")} className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-meta uppercase tracking-wider text-brown">{words.name}<input name="guestName" required minLength={2} maxLength={160} autoComplete="name" className={field}/></label><label className="text-xs font-meta uppercase tracking-wider text-brown">{words.phone}<input name="guestPhone" required minLength={4} maxLength={60} type="tel" autoComplete="tel" className={field}/></label><label className="text-xs font-meta uppercase tracking-wider text-brown">{words.email}<input name="guestEmail" maxLength={200} type="email" autoComplete="email" className={field}/></label><label className="text-xs font-meta uppercase tracking-wider text-brown">{words.notes}<textarea name="guestNotes" maxLength={2000} rows={2} className={field}/></label></div>
         <p className="text-xs leading-relaxed text-stone">{words.notice}</p>
         {status && <p role="status" className="border border-sand-deep bg-ivory p-4 text-sm text-stone">{status}</p>}

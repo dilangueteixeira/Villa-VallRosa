@@ -1,10 +1,11 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { supabaseAdminConfig } from "@/lib/supabase-server";
+import { privateJson, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  if (!await requireAdmin(request)) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!await requireAdmin(request)) return privateJson({ error: "Unauthorized" }, { status: 401 });
   try {
     const { baseUrl, serviceKey } = supabaseAdminConfig();
     const now = new Date();
@@ -29,13 +30,13 @@ export async function GET(request: Request) {
       count("reservations", { or: activeStatus, stay_period: `ov.${nextWeek}` }),
       count("rooms", { is_bookable: "eq.true", is_published: "eq.true", operational_status: "eq.operational" }),
     ]);
-    return Response.json({ pending, occupiedToday, upcoming, bookableRooms,
+    return privateJson({ pending, occupiedToday, upcoming, bookableRooms,
       telegramConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID && process.env.APP_BASE_URL),
       paymentsConfigured: false,
     });
   } catch (error) {
-    console.error("Admin overview failed", error);
-    return Response.json({ error: "Could not load overview" }, { status: 503 });
+    console.error("Admin overview failed", safeErrorTag(error));
+    return privateJson({ error: "Could not load overview" }, { status: 503 });
   }
 }
 

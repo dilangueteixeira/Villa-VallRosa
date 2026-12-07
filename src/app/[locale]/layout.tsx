@@ -17,16 +17,17 @@ import { Footer } from "@/components/layout/Footer";
 import { SiteEntrance } from "@/components/layout/SiteEntrance";
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Villa Val Rosa Resort", template: "%s | Villa Val Rosa Resort" },
+  title: { default: "Villa ValRosa Resort", template: "%s | Villa ValRosa Resort" },
   description: "Resort em Zango 2, Luanda, Angola.",
 };
 
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale, t } = await getPage(params);
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-ivory focus:p-3">{t.nav.skip}</a>
         <Header locale={locale} t={t} />

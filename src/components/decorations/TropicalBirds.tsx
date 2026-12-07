@@ -11,7 +11,7 @@ export interface TropicalBirdsProps {
 }
 
 /**
- * Aves tropicais elegantes em voo baseadas na ilustração oficial do Villa Val Rosa.
+ * Aves tropicais elegantes em voo baseadas na ilustração oficial do Villa ValRosa.
  * Trazem leveza, liberdade e movimento orgânico aos céus e transições do website.
  */
 export const TropicalBirds: FC<TropicalBirdsProps> = ({

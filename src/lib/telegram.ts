@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseAdminConfig, supabaseRpc, supabaseRest } from "@/lib/supabase-server";
+import { safeErrorTag } from "@/lib/request-security";
 
 type OutboxItem = {
   id: string;
@@ -56,7 +57,11 @@ export async function dispatchReservationNotifications(limit = 10) {
         signal: AbortSignal.timeout(5000),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok || result?.ok !== true) throw new Error(`Telegram API error (${response.status})`);
+      if (!response.ok || result?.ok !== true) {
+        const deliveryError = new Error("Telegram delivery failed") as Error & { code: string };
+        deliveryError.code = `TELEGRAM_${response.status}`;
+        throw deliveryError;
+      }
       await supabaseRest(`notification_outbox?id=eq.${encodeURIComponent(item.id)}`, {
         method: "PATCH", headers: { Prefer: "return=minimal" },
         body: JSON.stringify({ status: "sent", sent_at: new Date().toISOString(), last_error: null }),
@@ -64,11 +69,11 @@ export async function dispatchReservationNotifications(limit = 10) {
       sent += 1;
     } catch (error) {
       const delayMinutes = Math.min(24 * 60, 5 * 2 ** Math.min(item.attempts - 1, 8));
-      const safeError = error instanceof Error ? error.message.slice(0, 300) : "Notification failed";
+      const safeError = safeErrorTag(error);
       await supabaseRest(`notification_outbox?id=eq.${encodeURIComponent(item.id)}`, {
         method: "PATCH", headers: { Prefer: "return=minimal" },
         body: JSON.stringify({ status: "failed", last_error: safeError, next_attempt_at: new Date(Date.now() + delayMinutes * 60_000).toISOString() }),
-      }).catch((updateError) => console.error("Could not record Telegram delivery failure", updateError));
+      }).catch((updateError) => console.error("Could not record Telegram delivery failure", safeErrorTag(updateError)));
       console.error("Telegram delivery failed", { outboxId: item.id, event: item.event_type, attempt: item.attempts });
       failed += 1;
     }

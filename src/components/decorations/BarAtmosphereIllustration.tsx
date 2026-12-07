@@ -16,7 +16,7 @@ export const BarAtmosphereIllustration: FC<BarAtmosphereIllustrationProps> = ({
   return (
     <div
       role="img"
-      aria-label={note ?? "Ambiente e lazer do Bar Villa Val Rosa"}
+      aria-label={note ?? "Ambiente e lazer do Bar Villa ValRosa"}
       className={`relative flex aspect-[16/7] w-full items-center justify-center overflow-hidden border border-sand-deep/70 bg-gradient-to-br from-sand/60 via-sand/40 to-paper p-6 ${className}`}
     >
       {/* Padrão orgânico de fundo suave */}

@@ -18,7 +18,7 @@ export default async function Resort({ params }: { params: Promise<{ locale: str
         <Container>
           <div className="grid items-end gap-8 md:grid-cols-12 md:gap-12">
             <div className="pb-2 md:col-span-5">
-              <p className="editorial-kicker mb-4 text-gold">{locale === "en" ? "Villa Val Rosa · Luanda" : "Villa Val Rosa · Luanda"}</p>
+              <p className="editorial-kicker mb-4 text-gold">{locale === "en" ? "Villa ValRosa · Luanda" : "Villa ValRosa · Luanda"}</p>
               <h1 className="font-serif text-[clamp(3.5rem,7.5vw,7rem)] leading-[.86] tracking-tight text-brown">{resort.title}</h1>
               <p className="mt-5 max-w-md text-base leading-7 text-stone">{resort.intro}</p>
             </div>

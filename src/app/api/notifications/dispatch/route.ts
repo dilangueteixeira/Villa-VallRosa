@@ -1,4 +1,5 @@
 import { dispatchReservationNotifications } from "@/lib/telegram";
+import { safeErrorTag } from "@/lib/request-security";
 
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export async function GET(request: Request) {
   try {
     return Response.json(await dispatchReservationNotifications(3));
   } catch (error) {
-    console.error("Notification outbox dispatch failed", error);
+    console.error("Notification outbox dispatch failed", safeErrorTag(error));
     return Response.json({ error: "Notification dispatch failed" }, { status: 503 });
   }
 }

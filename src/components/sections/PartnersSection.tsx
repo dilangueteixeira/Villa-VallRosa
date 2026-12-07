@@ -14,7 +14,7 @@ export interface PartnersSectionProps {
 }
 
 /**
- * Secção de Parcerias do Villa Val Rosa Resort.
+ * Secção de Parcerias do Villa ValRosa Resort.
  * Posicionada imediatamente antes do rodapé (Footer) como fecho editorial nobre.
  *
  * Estrutura:
@@ -83,9 +83,10 @@ export const PartnersSection: FC<PartnersSectionProps> = ({
                   <Image
                     src={partner.src}
                     alt={partner.alt}
-                    fill
+                    width={partner.width}
+                    height={partner.height}
                     sizes="(max-width: 640px) 140px, (max-width: 768px) 180px, 200px"
-                    className="object-contain transition-opacity duration-300 opacity-85 group-hover:opacity-100"
+                    className="absolute inset-0 h-full w-full object-contain transition-opacity duration-300 opacity-85 group-hover:opacity-100"
                   />
                 </div>
               </div>

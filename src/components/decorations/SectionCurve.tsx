@@ -48,7 +48,7 @@ export const SectionCurve: FC<SectionCurveProps> = ({
       ? "absolute -top-px left-0 right-0 z-10"
       : "relative";
 
-  // Mapeamento preciso para as cores nativas do website da Villa Val Rosa
+  // Mapeamento preciso para as cores nativas do website da Villa ValRosa
   // sand: tom de areia suave (bg-sand/55 sobre fundo ivory)
   // ivory: fundo base creme refinado (#FAF6EE)
   // footer: tom de areia ligeiramente mais denso do rodapé (bg-sand/70)

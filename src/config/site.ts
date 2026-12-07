@@ -1,7 +1,7 @@
 // Dados do resort. null = ainda não fornecido (mostra "Por confirmar").
 // Na Fase 3 passam para a tabela resort_settings, editável no painel.
 export const site = {
-  name: "Villa Val Rosa Resort",
+  name: "Villa ValRosa Resort",
   address: "Zona Industrial do Zango 2, Luanda, Angola",
   plusCode: "XC78+W8",
   lat: -9.03519, // derivadas do plus code; confirmar no mapa

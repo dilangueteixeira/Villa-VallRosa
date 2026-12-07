@@ -15,7 +15,7 @@ export interface ResortFlightTransitionProps {
 
 /**
  * Transição decorativa editorial com a ilustração original das aves a voar.
- * Conecta organicamente as secções dedicadas aos espaços do Villa Val Rosa Resort
+ * Conecta organicamente as secções dedicadas aos espaços do Villa ValRosa Resort
  * (Piscina, Quartos, Restaurante e Bar), transmitindo a sensação de que as aves
  * viajam pelo resort acompanhando o olhar do visitante.
  *

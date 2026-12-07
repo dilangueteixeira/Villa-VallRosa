@@ -29,7 +29,7 @@ function ImageStory({
   return (
     <Link href={href} className={`group block ${className}`}>
       <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
+        <Image src={src} alt={alt} width={1200} height={900} sizes="(min-width: 768px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
           <div>
@@ -56,8 +56,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink sm:min-h-[94svh]">
-        <Image src={pool.src} alt={pool.alt[locale]} fill priority sizes="100vw" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-ink/10" aria-hidden="true" />
+        <Image src={pool.src} alt={pool.alt[locale]} fill priority sizes="100vw" className="scale-[1.02] object-cover object-center blur-[3px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/15" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[var(--content-max)] px-[var(--page-gutter)] pb-[clamp(3rem,9vh,7rem)] pt-32">
           <p className="font-meta text-[10px] uppercase tracking-[.24em] text-ivory/85">{h.kicker}</p>
           <h1 className="mt-5 max-w-4xl font-serif text-[clamp(3.5rem,9vw,8rem)] font-normal leading-[.85] tracking-tight text-ivory">

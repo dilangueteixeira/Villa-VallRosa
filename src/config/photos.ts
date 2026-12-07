@@ -124,10 +124,12 @@ export const poolPhotos: Picture[] = [
 
 // Fotografias do Bar & Esplanada
 export const barPhotos: Picture[] = [
-  pic("/bar/drink1.jpeg", 900, 1600, "Bebida servida no bar do Villa Val Rosa", "Drink served at the Villa Val Rosa bar"),
-  pic("/bar/drink2.jpeg", 1200, 1600, "Outra bebida servida no bar do Villa Val Rosa", "Another drink served at the Villa Val Rosa bar"),
-  pic("/bar/drink3.jpeg", 1010, 1600, "Mais uma bebida do bar do Villa Val Rosa", "Another drink from the Villa Val Rosa bar"),
-  pic("/bar/shots.jpeg", 900, 1600, "Shots servidos no bar do Villa Val Rosa", "Shots served at the Villa Val Rosa bar"),
+  pic("/bar/drink1.jpeg", 900, 1600, "Dois drinks servidos junto à piscina", "Two drinks served beside the pool", "Drinks junto à piscina", "Drinks by the pool"),
+  pic("/bar/drink2.jpeg", 1200, 1600, "Cocktail colorido servido no balcão do bar", "Colourful cocktail served at the bar counter", "No balcão", "At the bar"),
+  pic("/bar/drink3.jpeg", 1010, 1600, "Dois cocktails com o pôr do sol ao fundo", "Two cocktails with the sunset in the background", "À luz do entardecer", "In the evening light"),
+  pic("/bar/shots.jpeg", 900, 1600, "Tabuleiro com shots servidos no bar", "Tray of shots served at the bar", "Servidos para partilhar", "Served to share"),
+  pic("/bar/bar-pordosol-2.jpeg", 960, 1280, "Drink na esplanada ao pôr do sol, com a piscina ao fundo", "Drink on the terrace at sunset, with the pool in the background", "Um brinde ao pôr do sol", "A toast to the sunset"),
+  pic("/bar/mesa-pordosol.jpeg", 1200, 1600, "Mesas da esplanada junto à piscina ao pôr do sol", "Terrace tables by the pool at sunset", "A esplanada ao entardecer", "The terrace at dusk"),
 ];
 // Fotografias dos Quartos
 export const roomPhotos: Picture[] = [
@@ -213,17 +215,6 @@ export const restaurantPhotos: Picture[] = [
     "Complete Platter"
   ),
   pic(
-    "/pratos/WhatsApp Image 2026-06-12 at 20.54.07.jpeg",
-    1600,
-    1200,
-    "Tábua farta de grelhados mistos com batatas doces, taças de arroz e feijão preto",
-    "Abundant mixed grill board with sweet potato crisps, bowls of rice and black beans",
-    "Tábua de partilha para refeições em família ou com amigos à beira da piscina.",
-    "Generous sharing board ideal for dining with family or friends by the pool.",
-    "Tábua de Partilha",
-    "Sharing Board"
-  ),
-  pic(
     "/pratos/prato-3.png",
     941,
     1672,
@@ -234,4 +225,13 @@ export const restaurantPhotos: Picture[] = [
     "Prato do Dia",
     "Daily Special"
   ),
+  pic("/pratos/prato-6.jpeg", 828, 1472, "Prato apresentado na fotografia numerada 6", "Dish shown in numbered photograph 6"),
+  pic("/pratos/prato-7.jpeg", 1200, 1600, "Prato apresentado na fotografia numerada 7", "Dish shown in numbered photograph 7"),
+  pic("/pratos/prato-8.jpeg", 1200, 1600, "Prato apresentado na fotografia numerada 8", "Dish shown in numbered photograph 8"),
+  pic("/pratos/prato-9.jpeg", 1077, 1280, "Prato apresentado na fotografia numerada 9", "Dish shown in numbered photograph 9"),
+  pic("/pratos/prato-10.jpeg", 960, 1280, "Prato apresentado na fotografia numerada 10", "Dish shown in numbered photograph 10"),
+  pic("/pratos/prato-11.jpeg", 1200, 1600, "Prato apresentado na fotografia numerada 11", "Dish shown in numbered photograph 11"),
+  pic("/pratos/prato-13.jpeg", 828, 1472, "Prato apresentado na fotografia numerada 13", "Dish shown in numbered photograph 13"),
+  pic("/pratos/prato-14.jpeg", 828, 617, "Prato apresentado na fotografia numerada 14", "Dish shown in numbered photograph 14"),
+  pic("/pratos/IMG_5853.JPG.jpeg", 828, 1472, "Prato do restaurante fotografado para o menu", "Restaurant dish photographed for the menu"),
 ];

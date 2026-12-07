@@ -16,15 +16,15 @@ export const pt = {
     intro: "No Zango 2, piscina, restaurante, bar e quartos reúnem-se para dar espaço a diferentes momentos do dia.",
     heroCtaBook: "Consultar disponibilidade",
     heroCtaRooms: "Ver quartos & tarifário",
-    heroPhotoCaption: "Piscina ao pôr do sol · Villa Val Rosa Resort",
+    heroPhotoCaption: "Piscina ao pôr do sol · Villa ValRosa Resort",
     directContact: "Atendimento direto",
     stats: [
       { value: "Piscina", label: "Ao ar livre" },
-      { value: "Restaurante", label: "12:00–23:00" },
+      { value: "Restaurante", label: "07:30–22:30" },
       { value: "Quartos", label: "Disponibilidade a consultar" },
       { value: "Estadias", label: "2h · noturna · 24h" },
     ],
-    welcomeBadge: "Villa Val Rosa · Zango 2",
+    welcomeBadge: "Villa ValRosa · Zango 2",
     welcomeTitle: "Um resort, vários ritmos ao longo do dia",
     welcomeSubtitle: "Piscina, restaurante, bar e quartos no mesmo endereço.",
     // Apresentação editorial sem assumir características ou capacidades dos quartos.
@@ -48,7 +48,7 @@ export const pt = {
       restaurant: {
         tag: "Cozinha angolana e internacional",
         title: "Restaurante",
-        text: "Cozinha internacional e angolana, com prato do dia. O restaurante funciona das 12:00 às 23:00.",
+        text: "Cozinha internacional e angolana, com prato do dia. O restaurante funciona das 07:30 às 22:30.",
         cta: "Conhecer o restaurante",
       },
       rooms: {
@@ -81,12 +81,12 @@ export const pt = {
       },
       {
         slug: "24h",
-        badge: "Mais Procurada · Inclui Pequeno-Almoço",
+        badge: "Inclui Pequeno-Almoço e Piscina Livre",
         title: "Estadia de 24 Horas",
         price: "25.000 Kz",
         hours: "12:00 às 12:00 (dia seguinte)",
-        desc: "A vivência completa do resort: lazer na piscina durante a tarde, pernoita e pequeno-almoço para começar o dia.",
-        features: ["Pequeno-almoço incluído", "Entrada às 12:00", "Saída às 12:00 do dia seguinte"],
+        desc: "Estadia das 12:00 às 12:00 do dia seguinte, com pequeno-almoço e acesso livre à piscina durante o horário de funcionamento.",
+        features: ["Pequeno-almoço incluído", "Acesso livre à piscina", "Entrada às 12:00", "Saída às 12:00 do dia seguinte"],
         cta: "Pedir estadia 24h",
       },
       {
@@ -104,7 +104,7 @@ export const pt = {
     tariffCtaBook: "Aceder ao formulário de reserva",
     tariffCtaWhatsapp: "Consultar no WhatsApp",
     locationBadge: "Localização & Contactos",
-    locationTitle: "Visite o Villa Val Rosa no Zango 2",
+    locationTitle: "Visite o Villa ValRosa no Zango 2",
     locationText: "Acesso fácil e conveniente na Zona Industrial do Zango 2, Luanda. Aguardamos a sua visita.",
     highlightsTitle: "O que encontra no resort",
     highlights: [
@@ -117,18 +117,18 @@ export const pt = {
   resort: {
     title: "O Resort", intro: "Piscina, mesa, jardim e descanso no Zango 2.",
     sections: [
-      { title: "A proposta", text: "No Zango 2, o Villa Val Rosa reúne piscina, restaurante, bar, jardim, espaços para eventos e quartos. A proposta é simples: oferecer lugar para nadar, comer, conviver e descansar, conforme o ritmo de cada visita." },
-      { title: "Os espaços", text: "A piscina ao ar livre, o bar e o restaurante dão diferentes usos ao resort ao longo do dia. Os quartos têm disponibilidade consultável por data no site." },
+      { title: "A proposta", text: "No Zango 2, o Villa ValRosa reúne piscina, restaurante, bar, jardim, espaços para eventos e quartos. O restaurante funciona das 07:30 às 22:30; a piscina diurna funciona das 08:00 às 18:00 e a piscina noturna das 18:00 às 22:30." },
+      { title: "Horário e estadias", text: "O acesso geral ao resort termina às 22:30. Depois desse horário, apenas hóspedes com estadia paga podem permanecer. A estadia de 24 horas começa às 12:00 e termina às 12:00 do dia seguinte, com acesso livre à piscina durante o horário de funcionamento." },
     ],
     locationTitle: "Localização", locationText: "O resort fica na Zona Industrial do Zango 2, atrás das bombas da Sonangol, em Luanda, Angola. Veja o mapa na página de contactos.",
     featuresTitle: "Serviços e espaços",
-    features: ["Estacionamento", "Segurança", "Espaços para eventos", "Jardim", "Receção das 08:00 às 23:00"],
+    features: ["Estacionamento", "Segurança", "Espaços para eventos", "Jardim", "Restaurante: 07:30–22:30", "Encerramento geral do resort: 22:30"],
   },
   pool: {
     title: "Piscina", intro: "Água, jardim e luz natural no centro do resort.",
-    body: "A piscina abre-se para o jardim e para as palmeiras. Há também uma piscina para crianças, e a entrada está disponível a quem não está alojado no resort.",
+    body: "A piscina diurna funciona das 08:00 às 18:00. A partir das 18:00, passa a piscina noturna, aberta até às 22:30. Após o encerramento geral do resort, às 22:30, só podem permanecer hóspedes com estadia paga. A estadia de 24 horas inclui acesso livre à piscina durante o horário de funcionamento.",
     galleryTitle: "Galeria", infoTitle: "Informações",
-    rows: [["Horário", "09:00 – 23:00"], ["Acesso a não hóspedes", "Aberta a quem não está alojado"], ["Entrada para n\u00e3o alojados", "Adulto 5.000 Kz \u00b7 Crian\u00e7a 3.000 Kz"], ["Vigilância", "Sem vigilância"]],
+    rows: [["Piscina diurna", "08:00 – 18:00"], ["Piscina noturna", "18:00 – 22:30"], ["Acesso após as 22:30", "Apenas hóspedes com estadia paga"], ["Entrada para visitantes", "Adulto 5.000 Kz · Criança 3.000 Kz"], ["Acesso na estadia de 24 horas", "Livre durante o horário de funcionamento"]],
     sections: [
       { title: "Recomendações", text: "Recomendamos que traga toalha e água." },
       { title: "Crianças", text: "As crianças devem usar apenas a piscina das crianças, sempre com a vigilância dos pais." },
@@ -136,22 +136,22 @@ export const pt = {
   },
   bar: {
     title: "Bar", intro: "Bebidas e esplanada junto à piscina.",
-    body: "O bar serve cervejas, destilados e finos, das 08:00 às 23:00.",
+    body: "O bar serve cervejas, destilados e finos, das 08:00 às 22:30.",
     galleryTitle: "O espaço", infoTitle: "Informações",
-    rows: [["Horário", "08:00 – 23:00"], ["Bebidas", "Cervejas, destilados e finos"]],
+    rows: [["Horário", "08:00 – 22:30"], ["Bebidas", "Cervejas, destilados e finos"]],
     sections: [
-      { title: "Depois do Trabalho", text: "Todas as sextas-feiras, das 17:00 às 23:00, com DJ set de Pirron e Jerónimo e drinks especiais. Entrada livre." },
+      { title: "Depois do Trabalho", text: "Todas as sextas-feiras, das 17:00 às 22:30, com DJ set de Pirron e Jerónimo e drinks especiais. Entrada livre." },
       { title: "Chouriço caseiro e dois finos", text: "Às sextas-feiras, na compra de um chouriço caseiro tem direito a dois copos finos." },
     ],
-    illustrativeNote: "Imagens ilustrativas. As bebidas servidas podem variar.", infoMessage: "Olá! Gostaria de mais informações sobre o bar do Villa Val Rosa.",
+    illustrativeNote: "Imagens ilustrativas. As bebidas servidas podem variar.", infoMessage: "Olá! Gostaria de mais informações sobre o bar do Villa ValRosa.",
   },
   restaurant: {
     title: "Restaurante", intro: "Cozinha angolana e internacional, à mesa no Zango 2.",
-    body: "Pratos da cozinha internacional e angolana, com prato do dia. Serviço entre as 12:00 e as 23:00.",
+    body: "Pratos da cozinha internacional e angolana, com prato do dia. Serviço entre as 07:30 e as 22:30.",
     galleryTitle: "Galeria", infoTitle: "Funcionamento",
-    rows: [["Horário", "12:00 – 23:00"], ["Cozinha", "Internacional e angolana"], ["Reservas de mesa", "Pelo WhatsApp"]],
+    rows: [["Horário", "07:30 – 22:30"], ["Cozinha", "Internacional e angolana"], ["Reservas de mesa", "Pelo WhatsApp"]],
     sections: [{ title: "Prato do dia", text: "Consulte a seleção do dia junto da equipa. O cardápio reúne também pratos e bebidas." }],
-    reserveLabel: "Reservar mesa no WhatsApp", reserveMessage: "Olá! Gostaria de reservar uma mesa no restaurante do Villa Val Rosa.",
+    reserveLabel: "Reservar mesa no WhatsApp", reserveMessage: "Olá! Gostaria de reservar uma mesa no restaurante do Villa ValRosa.",
   },
   menuPage: { title: "Card\u00e1pio", intro: "Pratos e bebidas do restaurante e do bar.", restaurantTitle: "Restaurante", barTitle: "Bar", jump: "Ir para", note: "Disponibilidade sujeita a confirmação. Em caso de dúvida, fale com a equipa." },
   tariff: {
@@ -174,10 +174,10 @@ export const pt = {
     submit: "Enviar pedido",
   },
   contact: {
-    title: "Contactos", intro: "Fale com a equipa do Villa Val Rosa.",
-    receptionHours: "08:00 – 23:00", labels: { address: "Morada", plusCode: "Plus code", social: "Redes sociais", reception: "Receção", phone: "Telefone", whatsapp: "WhatsApp", email: "Email" },
+    title: "Contactos", intro: "Fale com a equipa do Villa ValRosa.",
+    receptionHours: "08:00 – 22:30", labels: { address: "Morada", plusCode: "Plus code", social: "Redes sociais", reception: "Receção", phone: "Telefone", whatsapp: "WhatsApp", email: "Email" },
     callUs: "Ligar", whatsappUs: "Escrever no WhatsApp", emailUs: "Enviar email",
-    mapTitle: "Como chegar", mapFrame: "Mapa da localização do Villa Val Rosa Resort", openMap: "Abrir no Google Maps",
+    mapTitle: "Como chegar", mapFrame: "Mapa da localização do Villa ValRosa Resort", openMap: "Abrir no Google Maps",
   },
   partners: {
     kicker: "Parcerias de Confiança",
