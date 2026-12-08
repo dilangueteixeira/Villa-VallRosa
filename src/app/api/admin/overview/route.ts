@@ -24,15 +24,16 @@ export async function GET(request: Request) {
     const activeToday = `[${today}T00:00:00+01:00,${tomorrow}T00:00:00+01:00)`;
     const nextWeek = `[${today}T00:00:00+01:00,${week}T00:00:00+01:00)`;
     const activeStatus = `(status.eq.confirmed,and(status.eq.pending,hold_until.gt.${now.toISOString()}))`;
-    const [pending, occupiedToday, upcoming, bookableRooms] = await Promise.all([
+    const [pending, occupiedToday, upcoming, bookableRooms, activePaymentMethods] = await Promise.all([
       count("reservations", { status: "eq.pending", hold_until: `gt.${now.toISOString()}` }),
       count("reservations", { or: activeStatus, stay_period: `ov.${activeToday}` }),
       count("reservations", { or: activeStatus, stay_period: `ov.${nextWeek}` }),
       count("rooms", { is_bookable: "eq.true", is_published: "eq.true", operational_status: "eq.operational" }),
+      count("payment_methods", { is_active: "eq.true" }),
     ]);
     return privateJson({ pending, occupiedToday, upcoming, bookableRooms,
       telegramConfigured: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID && process.env.APP_BASE_URL),
-      paymentsConfigured: false,
+      paymentsConfigured: activePaymentMethods > 0,
     });
   } catch (error) {
     console.error("Admin overview failed", safeErrorTag(error));

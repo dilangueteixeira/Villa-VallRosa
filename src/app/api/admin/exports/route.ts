@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { privateJson, rateLimitResponse, safeErrorTag } from "@/lib/request-security";
 import { supabaseAdminConfig } from "@/lib/supabase-server";
-import { formatLuandaDateTime, getWeeklyPeriod, weeklyEntityLabel, weeklyEventLabel, weeklyStatusLabel, type WeeklyActivity, type WeeklyExportData, type WeeklyReservation } from "@/lib/weekly-export";
+import { formatLuandaDateTime, getWeeklyPeriod, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyActivity, type WeeklyExportData, type WeeklyPayment, type WeeklyReservation } from "@/lib/weekly-export";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +43,21 @@ type AdminAuditRow = {
   entity_id: string | null;
   details: Record<string, unknown> | null;
   created_at: string;
+};
+type PaymentRow = {
+  id: string;
+  amount_kz: number;
+  payment_method_name: string;
+  reference: string | null;
+  status: string;
+  recorded_by_email: string;
+  verified_by_email: string | null;
+  verified_at: string | null;
+  voided_by_email: string | null;
+  voided_at: string | null;
+  void_reason: string | null;
+  created_at: string;
+  reservations?: { booking_code: string; guest_name: string } | null;
 };
 
 class ExportLimitError extends Error {}
@@ -149,19 +164,47 @@ async function loadActivities(startAt: string, endAt: string): Promise<WeeklyAct
       details,
     };
   });
-  const adminEvents: WeeklyActivity[] = adminRows.map((row) => ({
+  const adminEvents: WeeklyActivity[] = adminRows.map((row) => {
+    const details = isRecord(row.details) ? row.details : {};
+    return {
     id: `admin:${row.id}`,
     occurredAt: row.created_at,
     eventType: row.action,
     entityType: row.entity_type,
-    reference: row.entity_type === "reservation" ? row.entity_id : null,
+    reference: row.entity_type === "reservation" ? row.entity_id : row.entity_type === "payment" && typeof details.bookingCode === "string" ? details.bookingCode : null,
     actorId: null,
     actorEmail: row.actor_email,
     actorRole: row.actor_role,
-    details: isRecord(row.details) ? row.details : {},
-  }));
+    details,
+  };
+  });
 
   return [...reservationEvents, ...adminEvents].sort((a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.id.localeCompare(b.id));
+}
+
+async function loadPayments(startAt: string, endAt: string): Promise<WeeklyPayment[]> {
+  const params = new URLSearchParams({
+    select: "id,amount_kz,payment_method_name,reference,status,recorded_by_email,verified_by_email,verified_at,voided_by_email,voided_at,void_reason,created_at,reservations(booking_code,guest_name)",
+    order: "created_at.asc,id.asc",
+  });
+  addWeeklyRange(params, "created_at", startAt, endAt);
+  const rows = await queryAll<PaymentRow>("payments", params);
+  return rows.map((row) => ({
+    id: row.id,
+    bookingCode: row.reservations?.booking_code ?? "—",
+    guestName: row.reservations?.guest_name ?? "—",
+    paymentMethod: row.payment_method_name,
+    amountKz: Number(row.amount_kz),
+    reference: row.reference,
+    status: row.status,
+    recordedByEmail: row.recorded_by_email,
+    verifiedByEmail: row.verified_by_email,
+    verifiedAt: row.verified_at,
+    voidedByEmail: row.voided_by_email,
+    voidedAt: row.voided_at,
+    voidReason: row.void_reason,
+    createdAt: row.created_at,
+  }));
 }
 
 function csvCell(value: unknown): string {
@@ -207,6 +250,15 @@ function activitiesCsv(activities: WeeklyActivity[]): string {
   return toCsv(headers, rows);
 }
 
+function paymentsCsv(payments: WeeklyPayment[]): string {
+  const headers = ["Código da reserva", "Cliente", "Método", "Valor (Kz)", "Estado", "Referência", "Registado por", "Registado em (Luanda)", "Verificado por", "Verificado em (Luanda)", "Anulado por", "Motivo da anulação"];
+  const rows = payments.map((row) => [
+    row.bookingCode, row.guestName, row.paymentMethod, row.amountKz, weeklyPaymentStatusLabel(row.status), row.reference,
+    row.recordedByEmail, formatLuandaDateTime(row.createdAt), row.verifiedByEmail, formatLuandaDateTime(row.verifiedAt), row.voidedByEmail, row.voidReason,
+  ]);
+  return toCsv(headers, rows);
+}
+
 function csvResponse(content: string, filename: string): Response {
   return new Response(content, {
     headers: {
@@ -232,7 +284,7 @@ export async function GET(request: Request) {
   const format = url.searchParams.get("format") ?? "json";
   const type = url.searchParams.get("type") ?? "reservations";
   if (format !== "json" && format !== "csv") return privateJson({ error: "Formato de exportação inválido." }, { status: 400 });
-  if (format === "csv" && type !== "reservations" && type !== "activities") return privateJson({ error: "Tipo de exportação inválido." }, { status: 400 });
+  if (format === "csv" && type !== "reservations" && type !== "payments" && type !== "activities") return privateJson({ error: "Tipo de exportação inválido." }, { status: 400 });
 
   try {
     if (format === "csv" && type === "reservations") {
@@ -243,15 +295,21 @@ export async function GET(request: Request) {
       const activities = await loadActivities(period.startAt, period.endAt);
       return csvResponse(activitiesCsv(activities), `villa-valrosa-atividades-${week}.csv`);
     }
+    if (format === "csv" && type === "payments") {
+      const payments = await loadPayments(period.startAt, period.endAt);
+      return csvResponse(paymentsCsv(payments), `villa-valrosa-pagamentos-${week}.csv`);
+    }
 
-    const [reservations, activities] = await Promise.all([
+    const [reservations, payments, activities] = await Promise.all([
       loadReservations(period.startAt, period.endAt),
+      loadPayments(period.startAt, period.endAt),
       loadActivities(period.startAt, period.endAt),
     ]);
     const data: WeeklyExportData = {
       week,
       period: { start: period.startDate, end: period.lastDate },
       reservations,
+      payments,
       activities,
     };
     return privateJson(data);

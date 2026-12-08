@@ -11,14 +11,11 @@
 
 ## Aplicar a migração
 
-A migração está em `supabase/migrations/20261207204324_customer_records.sql` e **ainda não foi aplicada** à base de dados.
+A migração `supabase/migrations/20261207204324_customer_records.sql` foi aplicada ao projeto Supabase Villa ValRosa em 2026-12-08.
 
-1. Abra um terminal na pasta do repositório e confirme o projeto Villa ValRosa com `supabase projects list`.
-2. Confira as migrações pendentes com `supabase migration list`. Se o repositório ainda não estiver ligado ao projeto certo, faça primeiro `supabase link --project-ref <ref-do-projeto>`.
-3. Só depois de confirmar o identificador do projeto, aplique as migrações pendentes com `supabase db push`.
-4. Reabra o painel, entre como administrador e consulte **Operações → Clientes**.
+O ensaio `supabase db push --linked --dry-run` confirmou a migração pendente antes da aplicação. O painel **Operações → Clientes** usa agora as tabelas e políticas desta migração.
 
-Não coloque passwords, chaves de serviço ou tokens em comandos guardados no Git. A cópia de segurança prevista na Fase 1 continua adiada conforme decidido; antes de aplicar esta migração num ambiente com dados importantes, confirme que existe uma cópia recuperável.
+Não coloque passwords, chaves de serviço ou tokens em comandos guardados no Git. A cópia de segurança da Fase 1 continua adiada até o site estar pronto para receber clientes, conforme decidido.
 
 ## Agrupamento de clientes
 

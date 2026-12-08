@@ -37,10 +37,28 @@ export type WeeklyActivity = {
   details: Record<string, unknown>;
 };
 
+export type WeeklyPayment = {
+  id: string;
+  bookingCode: string;
+  guestName: string;
+  paymentMethod: string;
+  amountKz: number;
+  reference: string | null;
+  status: string;
+  recordedByEmail: string;
+  verifiedByEmail: string | null;
+  verifiedAt: string | null;
+  voidedByEmail: string | null;
+  voidedAt: string | null;
+  voidReason: string | null;
+  createdAt: string;
+};
+
 export type WeeklyExportData = {
   week: string;
   period: { start: string; end: string };
   reservations: WeeklyReservation[];
+  payments: WeeklyPayment[];
   activities: WeeklyActivity[];
 };
 
@@ -134,9 +152,18 @@ export function weeklyEventLabel(eventType: string): string {
     room_updated: "Quarto atualizado",
     room_block_created: "Bloqueio de quarto criado",
     customer_updated: "Ficha de cliente atualizada",
+    payment_recorded: "Pagamento registado",
+    payment_verified: "Pagamento verificado",
+    payment_voided: "Pagamento anulado",
+    payment_method_created: "Método de pagamento criado",
+    payment_method_updated: "Método de pagamento atualizado",
   } as Record<string, string>)[eventType] ?? eventType.replaceAll("_", " ");
 }
 
 export function weeklyEntityLabel(entityType: string): string {
-  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa", customer: "Cliente" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
+  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa", customer: "Cliente", payment: "Pagamento", payment_method: "Método de pagamento" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
+}
+
+export function weeklyPaymentStatusLabel(status: string): string {
+  return ({ recorded: "Registado", verified: "Verificado", voided: "Anulado" } as Record<string, string>)[status] ?? status;
 }

@@ -1,4 +1,4 @@
-import { dispatchReservationNotifications } from "@/lib/telegram";
+import { dispatchPaymentNotifications, dispatchReservationNotifications } from "@/lib/telegram";
 import { safeErrorTag } from "@/lib/request-security";
 
 export const maxDuration = 30;
@@ -10,7 +10,11 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    return Response.json(await dispatchReservationNotifications(3));
+    const [reservations, payments] = await Promise.all([
+      dispatchReservationNotifications(3),
+      dispatchPaymentNotifications(3),
+    ]);
+    return Response.json({ reservations, payments });
   } catch (error) {
     console.error("Notification outbox dispatch failed", safeErrorTag(error));
     return Response.json({ error: "Notification dispatch failed" }, { status: 503 });

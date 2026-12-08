@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { currentLuandaIsoWeek, getWeeklyPeriod } from "@/lib/weekly-export";
 
-type ExportKind = "reservations" | "activities";
+type ExportKind = "reservations" | "payments" | "activities";
 
 const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-palm-soft disabled:cursor-wait disabled:opacity-60";
 
@@ -31,7 +31,8 @@ export default function ExportsSection() {
       const objectUrl = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = objectUrl;
-      link.download = `villa-valrosa-${kind === "reservations" ? "reservas" : "atividades"}-${week}.csv`;
+      const fileLabel = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : "atividades";
+      link.download = `villa-valrosa-${fileLabel}-${week}.csv`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -59,7 +60,16 @@ export default function ExportsSection() {
         {message && <p role="alert" className="mt-4 border-l-2 border-terracotta pl-3 text-sm text-terracotta">{message}</p>}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <h3 className="mt-2 font-serif text-xl text-brown">Pagamentos registados</h3>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui reserva, método, valor, estado, referência e quem registou ou verificou.</p>
+          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("payments")} className={`${buttonClass} mt-5 w-full`}>
+            {busy === "payments" ? "A preparar…" : "Descarregar pagamentos CSV"}
+          </button>
+        </article>
+
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
           <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Reservas criadas</h3>
@@ -85,7 +95,7 @@ export default function ExportsSection() {
       <a aria-disabled={!period} tabIndex={period ? undefined : -1} href={period ? `/admin/exportacoes/imprimir?week=${encodeURIComponent(week)}` : undefined} target="_blank" rel="noreferrer" className={`mt-3 inline-flex min-h-10 items-center rounded border border-sand-deep px-4 py-2 font-medium text-brown hover:bg-sand/40 ${!period ? "pointer-events-none opacity-50" : ""}`}>
         Abrir relatório imprimível
       </a>
-      <p className="mt-4">Os dados só são obtidos por utilizadores autorizados. Pagamentos, clientes e conversas ainda não têm módulos próprios no modelo atual e, por isso, não aparecem nestes ficheiros.</p>
+      <p className="mt-4">Os dados só são obtidos por administradores. O relatório imprimível inclui reservas, pagamentos e atividades; conversas ainda não têm um registo próprio para exportar.</p>
     </div>
   </section>;
 }

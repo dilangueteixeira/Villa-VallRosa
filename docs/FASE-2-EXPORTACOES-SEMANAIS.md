@@ -12,9 +12,9 @@ As semanas seguem o calendário ISO, de segunda-feira a domingo. A pesquisa e os
 
 - **Reservas:** pedidos criados na semana escolhida, com código, estado, quarto, modalidade, intervalo da estadia, hóspedes, contacto, observações e data de criação.
 - **Atividades:** eventos de reserva e ações administrativas cujo registo de auditoria ocorreu na semana escolhida.
-- **PDF:** resumo por estado, reservas e contactos, observações existentes e histórico de atividades.
+- **PDF:** resumo por estado, reservas e contactos, observações existentes, pagamentos registados e histórico de atividades.
 
-Pagamentos, fichas de clientes e conversas não são incluídos porque esses módulos ainda não fazem parte do modelo de dados atual. A Fase 1 de cópias de segurança permanece pendente para quando o site estiver pronto para receber clientes.
+Os pagamentos podem ser descarregados num CSV separado e aparecem também no relatório imprimível; a exportação inclui método, valor, estado e autoria, sem dados de cartão. Conversas ainda não fazem parte do modelo de dados. A Fase 1 de cópias de segurança permanece pendente para quando o site estiver pronto para receber clientes.
 
 ## Acesso e proteção
 

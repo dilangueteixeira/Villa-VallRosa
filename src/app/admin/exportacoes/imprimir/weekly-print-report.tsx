@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatLuandaDateTime, getWeeklyPeriod, weeklyEntityLabel, weeklyEventLabel, weeklyStatusLabel, type WeeklyExportData } from "@/lib/weekly-export";
+import { formatLuandaDateTime, getWeeklyPeriod, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyExportData } from "@/lib/weekly-export";
 import styles from "./weekly-print-report.module.css";
 
 export default function WeeklyPrintReport({ week }: { week: string }) {
@@ -33,6 +33,7 @@ export default function WeeklyPrintReport({ week }: { week: string }) {
   const rejected = report?.reservations.filter((item) => item.status === "rejected").length ?? 0;
   const cancelled = report?.reservations.filter((item) => item.status === "cancelled").length ?? 0;
   const expired = report?.reservations.filter((item) => item.status === "expired").length ?? 0;
+  const verifiedPayments = report?.payments.filter((item) => item.status === "verified").length ?? 0;
 
   return <main className={styles.page}>
     <div className={styles.toolbar}>
@@ -55,7 +56,26 @@ export default function WeeklyPrintReport({ week }: { week: string }) {
         <Summary label="Rejeitadas" value={rejected} />
         <Summary label="Canceladas" value={cancelled} />
         <Summary label="Expiradas" value={expired} />
+        <Summary label="Pagamentos" value={report.payments.length} />
+        <Summary label="Verificados" value={verifiedPayments} />
         <Summary label="Atividades" value={report.activities.length} />
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}><div><p className={styles.kicker}>Financeiro</p><h2>Pagamentos registados nesta semana</h2></div><span>{report.payments.length} registos</span></div>
+        {report.payments.length === 0 ? <p className={styles.empty}>Não foram registados pagamentos nesta semana.</p> : <div className={styles.tableWrap}><table className={styles.table}>
+          <thead><tr><th scope="col">Reserva / cliente</th><th scope="col">Método</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Referência</th><th scope="col">Registado por</th><th scope="col">Verificado por</th><th scope="col">Registado em</th></tr></thead>
+          <tbody>{report.payments.map((item) => <tr key={item.id}>
+            <td><strong>{item.bookingCode}</strong><br />{item.guestName}</td>
+            <td>{item.paymentMethod}</td>
+            <td>{formatKz(item.amountKz)}</td>
+            <td>{weeklyPaymentStatusLabel(item.status)}{item.status === "voided" && item.voidReason && <><br />Motivo: {item.voidReason}</>}</td>
+            <td>{item.reference ?? "—"}</td>
+            <td>{item.recordedByEmail}</td>
+            <td>{item.verifiedByEmail ?? "—"}{item.verifiedAt && <><br />{formatLuandaDateTime(item.verifiedAt)}</>}</td>
+            <td>{formatLuandaDateTime(item.createdAt)}</td>
+          </tr>)}</tbody>
+        </table></div>}
       </section>
 
       <section className={styles.section}>
@@ -92,6 +112,10 @@ export default function WeeklyPrintReport({ week }: { week: string }) {
       <footer className={styles.footer}>Documento interno. Contém dados pessoais e deve ser guardado apenas em local autorizado pela equipa.</footer>
     </article>}
   </main>;
+}
+
+function formatKz(amount: number) {
+  return `${new Intl.NumberFormat("pt-PT").format(amount)} Kz`;
 }
 
 function Summary({ label, value }: { label: string; value: number }) {
