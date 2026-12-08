@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatLuandaDateTime, getWeeklyPeriod, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyExportData } from "@/lib/weekly-export";
+import { formatLuandaDateTime, getWeeklyPeriod, weeklyContactChannelLabel, weeklyContactDirectionLabel, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyExportData } from "@/lib/weekly-export";
 import styles from "./weekly-print-report.module.css";
 
 export default function WeeklyPrintReport({ week }: { week: string }) {
@@ -58,7 +58,22 @@ export default function WeeklyPrintReport({ week }: { week: string }) {
         <Summary label="Expiradas" value={expired} />
         <Summary label="Pagamentos" value={report.payments.length} />
         <Summary label="Verificados" value={verifiedPayments} />
+        <Summary label="Contactos" value={report.contacts.length} />
         <Summary label="Atividades" value={report.activities.length} />
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}><div><p className={styles.kicker}>Comunicação</p><h2>Conversas e contactos registados nesta semana</h2></div><span>{report.contacts.length} registos</span></div>
+        {report.contacts.length === 0 ? <p className={styles.empty}>Não foram registados contactos nesta semana.</p> : <div className={styles.tableWrap}><table className={styles.table}>
+          <thead><tr><th scope="col">Data e hora</th><th scope="col">Cliente / reserva</th><th scope="col">Canal e tipo</th><th scope="col">Assunto e nota</th><th scope="col">Registado por</th></tr></thead>
+          <tbody>{report.contacts.map((item) => <tr key={item.id}>
+            <td>{formatLuandaDateTime(item.occurredAt)}</td>
+            <td>{item.linkedRecord}</td>
+            <td>{weeklyContactChannelLabel(item.channel)}<br />{weeklyContactDirectionLabel(item.direction)}</td>
+            <td className={styles.details}>{item.subject && <><strong>{item.subject}</strong><br /></>}{item.note}</td>
+            <td>{item.recordedByEmail}</td>
+          </tr>)}</tbody>
+        </table></div>}
       </section>
 
       <section className={styles.section}>

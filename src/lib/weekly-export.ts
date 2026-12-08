@@ -54,11 +54,23 @@ export type WeeklyPayment = {
   createdAt: string;
 };
 
+export type WeeklyContactLog = {
+  id: string;
+  linkedRecord: string;
+  channel: string;
+  direction: string;
+  subject: string | null;
+  note: string;
+  occurredAt: string;
+  recordedByEmail: string;
+};
+
 export type WeeklyExportData = {
   week: string;
   period: { start: string; end: string };
   reservations: WeeklyReservation[];
   payments: WeeklyPayment[];
+  contacts: WeeklyContactLog[];
   activities: WeeklyActivity[];
 };
 
@@ -157,13 +169,22 @@ export function weeklyEventLabel(eventType: string): string {
     payment_voided: "Pagamento anulado",
     payment_method_created: "Método de pagamento criado",
     payment_method_updated: "Método de pagamento atualizado",
+    contact_logged: "Contacto ou nota registada",
   } as Record<string, string>)[eventType] ?? eventType.replaceAll("_", " ");
 }
 
 export function weeklyEntityLabel(entityType: string): string {
-  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa", customer: "Cliente", payment: "Pagamento", payment_method: "Método de pagamento" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
+  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa", customer: "Cliente", payment: "Pagamento", payment_method: "Método de pagamento", contact: "Contacto" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
 }
 
 export function weeklyPaymentStatusLabel(status: string): string {
   return ({ recorded: "Registado", verified: "Verificado", voided: "Anulado" } as Record<string, string>)[status] ?? status;
+}
+
+export function weeklyContactChannelLabel(channel: string): string {
+  return ({ phone: "Telefone", whatsapp: "WhatsApp", email: "Email", in_person: "Presencial", other: "Outro" } as Record<string, string>)[channel] ?? channel;
+}
+
+export function weeklyContactDirectionLabel(direction: string): string {
+  return ({ incoming: "Recebido", outgoing: "Efetuado", internal: "Nota interna" } as Record<string, string>)[direction] ?? direction;
 }
