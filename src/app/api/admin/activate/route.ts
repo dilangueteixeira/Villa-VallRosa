@@ -4,12 +4,13 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Invalid request origin" }, { status: 403 });
-  const parsed = await readJsonBody<{ accessToken?: unknown; expiresIn?: unknown }>(request, 12 * 1024);
+  const parsed = await readJsonBody<{ accessToken?: unknown; expiresIn?: unknown; type?: unknown }>(request, 12 * 1024);
   if ("response" in parsed) return privateJson(await parsed.response.json(), { status: parsed.response.status });
-  const { accessToken, expiresIn } = parsed.data;
+  const { accessToken, expiresIn, type } = parsed.data;
   if (typeof accessToken !== "string" || accessToken.length < 20 || accessToken.length > 8192
-    || !/^[A-Za-z0-9._~-]+$/.test(accessToken) || typeof expiresIn !== "number" || !Number.isFinite(expiresIn)) {
-    return privateJson({ error: "O convite não contém uma sessão válida. Abra novamente o link recebido por email." }, { status: 400 });
+    || !/^[A-Za-z0-9._~-]+$/.test(accessToken) || typeof expiresIn !== "number" || !Number.isFinite(expiresIn)
+    || (type !== "invite" && type !== "recovery")) {
+    return privateJson({ error: "O link não contém uma sessão válida. Abra novamente o link recebido por email." }, { status: 400 });
   }
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
   const anonKey = process.env.SUPABASE_ANON_KEY;
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
     const user = await response.json().catch(() => null);
     const role = user?.app_metadata?.role;
     if (!response.ok || !(role === "admin" || role === "staff") || user?.app_metadata?.admin_active === false) {
-      return privateJson({ error: "O convite expirou ou não está ativo. Peça ao administrador que envie um novo convite." }, { status: 401 });
+      return privateJson({ error: "O link expirou ou a conta não está autorizada para o painel." }, { status: 401 });
     }
     return privateJson({ email: typeof user.email === "string" ? user.email : "", role }, {
       headers: { "Set-Cookie": adminSessionCookie(accessToken, Math.min(expiresIn, 3600)) },

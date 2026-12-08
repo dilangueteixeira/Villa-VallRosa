@@ -187,6 +187,22 @@ export default function AdminPage() {
     finally { setBusy(false); }
   }
 
+  async function requestPasswordRecovery() {
+    if (!email.trim()) { setMessage("Introduza o email da conta para pedir a recuperação da palavra-passe."); return; }
+    setBusy(true); setMessage("");
+    try {
+      const response = await fetch("/api/admin/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? "Não foi possível iniciar a recuperação.");
+      setMessage(data.message ?? "Se existir uma conta autorizada com esse email, receberá um link para definir uma nova palavra-passe.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Não foi possível iniciar a recuperação."); }
+    finally { setBusy(false); }
+  }
+
   async function signOut() {
     await fetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
     setAuthenticated(false); setAuthChecked(true); setRole("admin"); setEmail(""); setRooms([]); setReservations([]); setBlocks([]); setOverview(null); setAuditEvents([]); setLinkedReservation(null);
@@ -310,7 +326,7 @@ export default function AdminPage() {
   const totalPages = Math.max(1, Math.ceil(reservationTotal / 20));
 
   if (!authChecked) return <main className="grid min-h-screen place-items-center text-sm text-stone">A verificar sessão…</main>;
-  if (!authenticated) return <main className="mx-auto min-h-screen max-w-lg px-5 py-16"><div className="rounded border border-sand-deep bg-paper p-7 shadow-sm"><p className="font-meta text-xs uppercase tracking-[.18em] text-gold">Villa Valrosa Resort</p><h1 className="mt-2 font-serif text-3xl text-palm">Administração</h1><p className="mt-2 text-sm text-stone">Entre com uma conta Supabase Auth autorizada para gerir o resort.</p><form onSubmit={signIn} className="mt-7 space-y-4"><label className="block text-sm text-brown">Email<input name="email" required type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} className={field}/></label><label className="block text-sm text-brown">Password<input name="password" required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className={field}/></label><button disabled={busy} className="min-h-11 rounded bg-palm px-5 text-sm text-white hover:bg-palm-soft disabled:opacity-60">{busy ? "A entrar…" : "Entrar"}</button></form>{message && <p role="status" className="mt-4 text-sm text-terracotta">{message}</p>}</div></main>;
+  if (!authenticated) return <main className="mx-auto min-h-screen max-w-lg px-5 py-16"><div className="rounded border border-sand-deep bg-paper p-7 shadow-sm"><p className="font-meta text-xs uppercase tracking-[.18em] text-gold">Villa Valrosa Resort</p><h1 className="mt-2 font-serif text-3xl text-palm">Administração</h1><p className="mt-2 text-sm text-stone">Entre com uma conta Supabase Auth autorizada para gerir o resort.</p><form onSubmit={signIn} className="mt-7 space-y-4"><label className="block text-sm text-brown">Email<input name="email" required type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} className={field}/></label><label className="block text-sm text-brown">Palavra-passe<input name="password" required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className={field}/></label><div className="flex flex-wrap items-center gap-4"><button disabled={busy} className="min-h-11 rounded bg-palm px-5 text-sm text-white hover:bg-palm-soft disabled:opacity-60">{busy ? "A entrar…" : "Entrar"}</button><button type="button" disabled={busy} onClick={() => void requestPasswordRecovery()} className="min-h-11 text-sm text-palm underline underline-offset-4 hover:text-palm-soft disabled:opacity-60">Esqueci a palavra-passe</button></div></form>{message && <p role="status" className={`mt-4 text-sm ${message.startsWith("Se existir uma conta autorizada") ? "text-palm" : "text-terracotta"}`}>{message}</p>}</div></main>;
 
   return <main className="min-h-screen bg-ivory text-ink md:flex">
     <aside className={`${sidebarCollapsed ? "md:w-[76px]" : "md:w-[250px]"} hidden shrink-0 bg-palm px-3 py-5 text-white transition-[width] md:flex md:flex-col`}>
