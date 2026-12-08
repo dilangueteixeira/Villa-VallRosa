@@ -27,6 +27,7 @@ const eventLabels: Record<string, string> = {
   team_member_activated: "Acesso da equipa reativado",
   room_updated: "Quarto atualizado",
   room_block_created: "Bloqueio de quarto criado",
+  customer_updated: "Ficha de cliente atualizada",
 };
 
 export default function ActivitySection() {
@@ -78,11 +79,12 @@ export default function ActivitySection() {
     <div className="divide-y divide-sand-deep/60 border-y border-sand-deep/70 bg-paper">
       {filtered.map(event=>{
         const actor = event.actorEmail ?? members.find(member=>member.id===event.actorId)?.email ?? (event.actorId?`Utilizador ${event.actorId.slice(0,8)}`:"Sistema");
-        const subject = event.reference?`Reserva ${event.reference}`:event.entityType==="team_member"?String(event.details.email??"Conta da equipa"):event.entityType==="room"?"Quarto":event.entityType==="room_block"?"Bloqueio de quarto":event.entityType;
+        const subject = event.reference?`Reserva ${event.reference}`:event.entityType==="team_member"?String(event.details.email??"Conta da equipa"):event.entityType==="room"?"Quarto":event.entityType==="room_block"?"Bloqueio de quarto":event.entityType==="customer"?"Cliente":event.entityType;
         const status = typeof event.details.status === "string" ? event.details.status : "";
         const reason = typeof event.details.reason === "string" ? event.details.reason : "";
+        const changedFields = Array.isArray(event.details.changedFields) ? event.details.changedFields.filter((value): value is string => typeof value === "string").map(fieldLabel) : [];
         return <article key={event.id} className="grid gap-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_190px] sm:items-start">
-          <div><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-brown">{eventLabels[event.eventType]??event.eventType.replaceAll("_"," ")}</h3>{status&&<span className="rounded-full bg-sand/70 px-2 py-0.5 text-[10px] text-stone">{statusLabel(status)}</span>}</div><p className="mt-1 text-xs text-stone">{subject}{event.entityId&&!event.reference?` · ${event.entityId.slice(0,8)}`:""}</p>{reason&&<p className="mt-2 border-l border-terracotta/50 pl-2 text-xs text-stone">Motivo: {reason}</p>}</div>
+          <div><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-brown">{eventLabels[event.eventType]??event.eventType.replaceAll("_"," ")}</h3>{status&&<span className="rounded-full bg-sand/70 px-2 py-0.5 text-[10px] text-stone">{statusLabel(status)}</span>}</div><p className="mt-1 text-xs text-stone">{subject}{event.entityId&&!event.reference?` · ${event.entityId.slice(0,8)}`:""}</p>{changedFields.length>0&&<p className="mt-2 text-xs text-stone">Campos alterados: {changedFields.join(", ")}</p>}{reason&&<p className="mt-2 border-l border-terracotta/50 pl-2 text-xs text-stone">Motivo: {reason}</p>}</div>
           <div className="text-[11px] text-stone sm:text-right"><p className="font-medium text-ink">{actor}</p><p className="mt-1">{formatInstant(event.occurredAt)}</p>{event.actorRole&&<p className="mt-1">{event.actorRole==="admin"?"Administrador":"Operações"}</p>}</div>
         </article>;
       })}
@@ -91,6 +93,10 @@ export default function ActivitySection() {
     </div>
     {hasMore&&<div className="text-center"><button type="button" disabled={busy} onClick={()=>void loadPage(page+1)} className="rounded border border-sand-deep bg-paper px-4 py-2.5 text-xs text-brown disabled:opacity-50">{busy?"A carregar…":"Carregar atividades anteriores"}</button></div>}
   </section>;
+}
+
+function fieldLabel(value: string) {
+  return ({ full_name: "nome", email: "email", phone: "telefone" } as Record<string, string>)[value] ?? value.replaceAll("_", " ");
 }
 
 function statusLabel(status: string) {

@@ -133,9 +133,10 @@ export function weeklyEventLabel(eventType: string): string {
     team_member_activated: "Acesso da equipa reativado",
     room_updated: "Quarto atualizado",
     room_block_created: "Bloqueio de quarto criado",
+    customer_updated: "Ficha de cliente atualizada",
   } as Record<string, string>)[eventType] ?? eventType.replaceAll("_", " ");
 }
 
 export function weeklyEntityLabel(entityType: string): string {
-  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
+  return ({ reservation: "Reserva", room: "Quarto", room_block: "Bloqueio de quarto", team_member: "Membro da equipa", customer: "Cliente" } as Record<string, string>)[entityType] ?? entityType.replaceAll("_", " ");
 }
