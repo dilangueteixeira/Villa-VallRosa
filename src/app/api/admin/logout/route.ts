@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   if (!isSameOrigin(request)) return Response.json({ error: "Invalid request origin" }, { status: 403 });
   const token = readAdminSession(request);
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (token && baseUrl && anonKey) {
     await fetch(`${baseUrl}/auth/v1/logout`, {
       method: "POST", headers: { apikey: anonKey, Authorization: `Bearer ${token}` },

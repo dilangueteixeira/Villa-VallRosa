@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   }
 
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   const appBaseUrl = process.env.APP_BASE_URL?.trim()
     || (process.env.NODE_ENV !== "production" ? new URL(request.url).origin : undefined);
   if (!baseUrl || !anonKey || !appBaseUrl) {
