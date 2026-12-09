@@ -3,12 +3,13 @@ import { Section } from "@/components/ui/Layout";
 import { PageHero } from "@/components/sections/PageHero";
 import { ReservationRequestForm } from "@/components/booking/ReservationRequestForm";
 import { getPublicRooms } from "@/lib/rooms";
+import { getPublicStayModes } from "@/lib/public-settings";
 import Image from "next/image";
 export const generateMetadata = makeMetadata("booking");
 
 export default async function Booking({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ room?: string }> }) {
   const { locale, t } = await getPage(params);
-  const [{ room }, rooms] = await Promise.all([searchParams, getPublicRooms()]);
+  const [{ room }, rooms, stayModes] = await Promise.all([searchParams, getPublicRooms(), getPublicStayModes()]);
   const modelRoom = rooms.find(item => item.id === room && item.is_bookable && item.operational_status === "operational")
     ?? rooms.find(item => item.is_bookable && item.operational_status === "operational");
   return (
@@ -52,7 +53,7 @@ export default async function Booking({ params, searchParams }: { params: Promis
                 </ul>
               </div>
             </article>
-            <ReservationRequestForm locale={locale} rooms={rooms} initialRoomId={room} />
+            <ReservationRequestForm locale={locale} rooms={rooms} stayModes={stayModes} initialRoomId={room} />
           </div>
         </div>
       </Section>

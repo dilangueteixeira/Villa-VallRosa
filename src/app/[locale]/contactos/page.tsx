@@ -2,7 +2,7 @@ import { getPage, makeMetadata } from "@/i18n/dictionaries";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Layout";
 import { PageHero } from "@/components/sections/PageHero";
-import { site } from "@/config/site";
+import { getPublicSiteSettings } from "@/lib/public-settings";
 
 export const generateMetadata = makeMetadata("contact");
 
@@ -12,6 +12,7 @@ export default async function Contact({
   params: Promise<{ locale: string }>;
 }) {
   const { locale, t } = await getPage(params);
+  const site = await getPublicSiteSettings();
   const c = t.contact;
   const link = "hover:text-gold transition-colors duration-200 font-sans";
 

@@ -1,12 +1,14 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { navItems, site } from "@/config/site";
+import { navItems } from "@/config/site";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/messages/pt";
+import { getPublicSiteSettings } from "@/lib/public-settings";
 import { Logo } from "./Logo";
 
-export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
+export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const site = await getPublicSiteSettings();
   const hasPng = existsSync(
     path.join(process.cwd(), "public", "brand", "logo.png"),
   );

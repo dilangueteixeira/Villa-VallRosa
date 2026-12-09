@@ -5,8 +5,8 @@ import { localePath } from "@/i18n/config";
 import { Button } from "@/components/ui/Button";
 import { H2, Section, Container } from "@/components/ui/Layout";
 import { barPhotos, poolPhotos, restaurantPhotos } from "@/config/photos";
-import { stayModes } from "@/config/tariff";
 import { formatKz } from "@/lib/format";
+import { getPublicStayModes } from "@/lib/public-settings";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 
 export const generateMetadata = makeMetadata("home");
@@ -45,6 +45,7 @@ function ImageStory({
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, t } = await getPage(params);
+  const stayModes = await getPublicStayModes();
   const h = t.home;
   const tf = t.tariff;
   const go = (path: string) => localePath(locale, path);

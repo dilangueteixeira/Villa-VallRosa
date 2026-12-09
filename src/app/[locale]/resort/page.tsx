@@ -4,12 +4,13 @@ import { Container, H2, Section } from "@/components/ui/Layout";
 import { BookingCta } from "@/components/sections/BookingCta";
 import { BackButton } from "@/components/layout/BackButton";
 import { poolPhotos } from "@/config/photos";
-import { site } from "@/config/site";
+import { getPublicSiteSettings } from "@/lib/public-settings";
 
 export const generateMetadata = makeMetadata("resort");
 
 export default async function Resort({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, t } = await getPage(params);
+  const site = await getPublicSiteSettings();
   const resort = t.resort;
   const scene = poolPhotos[3];
 

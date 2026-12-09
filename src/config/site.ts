@@ -1,5 +1,4 @@
-// Dados do resort. null = ainda não fornecido (mostra "Por confirmar").
-// Na Fase 3 passam para a tabela resort_settings, editável no painel.
+// Valores de recurso em caso de indisponibilidade da tabela resort_settings.
 export const site = {
   name: "Villa ValRosa Resort",
   address: "Zona Industrial do Zango 2, Luanda, Angola",
@@ -16,6 +15,8 @@ export const site = {
     { name: "Facebook", url: "https://www.facebook.com/resortvillavalrosa" },
   ],
 };
+
+export type SiteDetails = typeof site;
 
 export const navItems = [
   { key: "home", path: "" }, { key: "resort", path: "/resort" }, { key: "pool", path: "/piscina" },

@@ -7,6 +7,7 @@ import {
 } from "@/components/rooms/RoomsSections";
 import { getPage, makeMetadata } from "@/i18n/dictionaries";
 import { getPublicRooms } from "@/lib/rooms";
+import { getPublicStayModes } from "@/lib/public-settings";
 
 export const generateMetadata = makeMetadata("rooms");
 
@@ -16,7 +17,7 @@ export default async function Rooms({
   params: Promise<{ locale: string }>;
 }) {
   const { locale, t } = await getPage(params);
-  const rooms = await getPublicRooms();
+  const [rooms, stayModes] = await Promise.all([getPublicRooms(), getPublicStayModes()]);
 
   return (
     <>
@@ -31,7 +32,7 @@ export default async function Rooms({
           <p className="max-w-sm text-sm leading-6 text-stone">{t.rooms.notice}</p>
         </div>
 
-        <RoomCards locale={locale} t={t} rooms={rooms} />
+        <RoomCards locale={locale} t={t} rooms={rooms} stayModes={stayModes} />
       </Section>
 
       <Section sand>
@@ -56,7 +57,7 @@ export default async function Rooms({
           </H2>
           <p className="mt-4 text-base leading-relaxed text-stone">{t.tariff.intro}</p>
         </div>
-        <TariffGrid locale={locale} t={t} />
+        <TariffGrid locale={locale} t={t} stayModes={stayModes} />
       </Section>
 
       <BookingCta locale={locale} t={t} />

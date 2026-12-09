@@ -2,8 +2,8 @@ import type { Locale } from "@/i18n/config";
 
 type L = Record<Locale, string>;
 
-// DADOS PROVISÓRIOS DO TARIFÁRIO. Na Fase 3 passam para a base de dados
-// (tabelas stay_modes, rooms e resort_settings) e ficam editáveis no painel.
+// Textos, horários e inclusões das modalidades. Os preços e o estado ativo
+// vêm da tabela stay_modes e são editáveis no painel.
 
 export type RoomCatalogItem = {
   id: string;
@@ -17,11 +17,13 @@ export type RoomCatalogItem = {
   is_bookable: boolean;
 };
 
-export const stayModes: {
+export type StayMode = {
   slug: string; name: L; priceKz: number;
   checkIn: string | null; checkOut: string | null;
   anyTime?: boolean; includes?: L;
-}[] = [
+};
+
+export const stayModes: StayMode[] = [
   { slug: "noturna", name: { pt: "Estadia noturna", en: "Overnight stay" }, priceKz: 20000, checkIn: "22:00", checkOut: "08:00" },
   { slug: "24h", name: { pt: "Estadia de 24 horas", en: "24-hour stay" }, priceKz: 28000, checkIn: "12:00", checkOut: "12:00", includes: { pt: "Pequeno-almoço e utilização da piscina nos horários de funcionamento", en: "Breakfast and pool access during opening hours" } },
   // 2 horas: o cliente escolhe a hora de entrada, a qualquer hora do dia.

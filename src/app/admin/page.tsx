@@ -6,14 +6,14 @@ import ActivitySection from "./activity-section";
 import ExportsSection from "./exports-section";
 import CustomersSection from "./customers-section";
 import PaymentsSection from "./payments-section";
-import ConversationsSection from "./conversations-section";
+import SettingsSection from "./settings-section";
 
 type Room = { id: string; name: string; description: string | null; capacity: number | null; operational_status: "operational" | "in_preparation" | "maintenance"; is_published: boolean; is_bookable: boolean; amenities: string[]; photos: string[] };
 type Reservation = { id: string; booking_code: string; room_id: string; stay_mode: string; stay_period: string; guest_count: number; guest_name: string; guest_email: string | null; guest_phone: string; guest_notes: string | null; status: string; hold_until: string; created_at: string; rooms?: { name: string } | null };
 type RoomBlock = { id: string; room_id: string; blocked_period: string; reason: string | null; created_at: string; rooms?: { name: string } | null };
 type Overview = { pending: number; occupiedToday: number; upcoming: number; bookableRooms: number; telegramConfigured: boolean; paymentsConfigured: boolean };
 type AuditEvent = { id: number; event_type: string; details: Record<string, unknown>; actor_id: string | null; created_at: string };
-type Section = "overview" | "reservations" | "calendar" | "rooms" | "customers" | "payments" | "conversations" | "team" | "activity" | "exports";
+type Section = "overview" | "reservations" | "calendar" | "rooms" | "customers" | "payments" | "team" | "activity" | "exports" | "settings";
 const field = "mt-1 min-h-10 w-full rounded border border-sand-deep bg-paper px-3 text-sm text-ink";
 
 export default function AdminPage() {
@@ -306,15 +306,15 @@ export default function AdminPage() {
     { id: "calendar", label: "Calendário e disponibilidade" }, { id: "rooms", label: "Quartos" },
     { id: "customers", label: "Clientes" },
     { id: "payments", label: "Pagamentos" },
-    { id: "conversations", label: "Conversas e contactos" },
     { id: "team", label: "Equipa e permissões" }, { id: "activity", label: "Histórico de atividades" },
     { id: "exports", label: "Exportações semanais" },
+    { id: "settings", label: "Configurações" },
   ];
-  const visibleNav = role === "admin" ? nav : nav.filter(item => item.id === "reservations" || item.id === "calendar" || item.id === "conversations");
+  const visibleNav = role === "admin" ? nav : nav.filter(item => item.id === "reservations" || item.id === "calendar");
   const navGroups: { title: string; items: { id: Section | null; label: string; badge?: number }[] }[] = role === "admin" ? [
     { title: "Principal", items: nav.slice(0, 3) },
-    { title: "Operações", items: [{ ...nav[3] }, { ...nav[4] }, { ...nav[5] }, { ...nav[6] }] },
-    { title: "Administração", items: [{ ...nav[7] }, { ...nav[8] }, { ...nav[9] }, { id: null, label: "Configurações" }] },
+    { title: "Operações", items: nav.slice(3, 6) },
+    { title: "Administração", items: nav.slice(6) },
   ] : [{ title: "Operações", items: visibleNav }];
   const today = luandaDate(new Date());
   const stats = overview ? [
@@ -366,10 +366,10 @@ export default function AdminPage() {
         {section === "rooms" && <section className="space-y-4"><div><h2 className="font-serif text-2xl text-brown">Quartos</h2><p className="mt-1 text-xs text-stone">Catálogo, operação e publicação. As alterações são guardadas no Supabase.</p></div><div className="overflow-x-auto border border-sand-deep/80 bg-paper"><table className="w-full min-w-[700px] text-left text-xs"><thead className="bg-palm/5 text-[10px] uppercase tracking-wider text-stone"><tr><th className="px-4 py-3">Quarto</th><th className="px-4 py-3">Capacidade</th><th className="px-4 py-3">Operação</th><th className="px-4 py-3">Publicado</th><th className="px-4 py-3">Reservável</th><th className="px-4 py-3"/></tr></thead><tbody>{rooms.map(room=><Fragment key={room.id}><tr className="border-t border-sand-deep/50"><td className="px-4 py-3 font-medium text-palm">{room.name}</td><td className="px-4 py-3">{room.capacity??"—"}</td><td className="px-4 py-3">{room.operational_status==="operational"?"Operacional":room.operational_status==="in_preparation"?"Em preparação":"Manutenção"}</td><td className="px-4 py-3">{room.is_published?"Sim":"Não"}</td><td className="px-4 py-3">{room.is_bookable?"Sim":"Não"}</td><td className="px-4 py-3"><button onClick={()=>setEditingRoomId(editingRoomId===room.id?"":room.id)} className="text-gold underline underline-offset-4">{editingRoomId===room.id?"Fechar":"Editar"}</button></td></tr>{editingRoomId===room.id&&<tr className="border-t border-sand-deep/50 bg-ivory"><td colSpan={6} className="p-4"><div className="grid gap-3 sm:grid-cols-2"><label className="text-[10px] uppercase text-stone">Nome<input name="roomName" value={room.name} onChange={event=>updateRoom(room.id,{name:event.target.value})} className={field}/></label><label className="text-[10px] uppercase text-stone">Capacidade<input name="roomCapacity" type="number" min={1} value={room.capacity??""} onChange={event=>updateRoom(room.id,{capacity:event.target.value?Number(event.target.value):null})} className={field}/></label><label className="text-[10px] uppercase text-stone sm:col-span-2">Descrição<textarea name="roomDescription" rows={2} value={room.description??""} onChange={event=>updateRoom(room.id,{description:event.target.value||null})} className={field}/></label><label className="text-[10px] uppercase text-stone sm:col-span-2">Comodidades, separadas por vírgulas<input name="roomAmenities" value={room.amenities.join(", ")} onChange={event=>updateRoom(room.id,{amenities:event.target.value.split(",").map(value=>value.trim()).filter(Boolean)})} className={field}/></label><label className="text-[10px] uppercase text-stone sm:col-span-2">URLs das fotografias<input name="roomPhotos" value={room.photos.join(", ")} onChange={event=>updateRoom(room.id,{photos:event.target.value.split(",").map(value=>value.trim()).filter(Boolean)})} className={field}/></label><label className="text-[10px] uppercase text-stone">Estado operacional<select name="roomOperationalStatus" value={room.operational_status} onChange={event=>updateRoom(room.id,{operational_status:event.target.value as Room["operational_status"],is_bookable:event.target.value==="operational"?room.is_bookable:false})} className={field}><option value="operational">Operacional</option><option value="in_preparation">Em preparação</option><option value="maintenance">Manutenção</option></select></label><div className="flex items-end gap-5 pb-2 text-xs text-stone"><label><input name="roomPublished" type="checkbox" checked={room.is_published} onChange={event=>updateRoom(room.id,{is_published:event.target.checked})}/> Publicado</label><label><input name="roomBookable" type="checkbox" checked={room.is_bookable} disabled={room.operational_status!=="operational"} onChange={event=>updateRoom(room.id,{is_bookable:event.target.checked})}/> Reservável</label></div></div><button disabled={busy} onClick={()=>void saveRoom(room)} className="mt-3 rounded bg-palm px-4 py-2 text-xs text-white disabled:opacity-50">Guardar alterações</button></td></tr>}</Fragment>)}</tbody></table></div></section>}
         {section === "customers" && role === "admin" && <CustomersSection/>}
         {section === "payments" && role === "admin" && <PaymentsSection focusPaymentId={focusPaymentId}/>}
-        {section === "conversations" && <ConversationsSection role={role}/>}
         {section === "team" && role === "admin" && <TeamSection canWrite={!authBypassed||canWrite}/>}
         {section === "activity" && role === "admin" && <ActivitySection/>}
         {section === "exports" && role === "admin" && <ExportsSection/>}
+        {section === "settings" && role === "admin" && <SettingsSection canWrite={!authBypassed||canWrite}/>}
       </div>
     </div>
   </main>;

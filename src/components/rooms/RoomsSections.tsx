@@ -1,4 +1,4 @@
-import { stayModes, type RoomCatalogItem } from "@/config/tariff";
+import type { RoomCatalogItem, StayMode } from "@/config/tariff";
 import { roomLabel, roomPhoto } from "@/lib/room-display";
 import { formatKz, fill } from "@/lib/format";
 import type { Locale } from "@/i18n/config";
@@ -13,7 +13,7 @@ const Row = ({ label, value }: { label: string; value: string }) => (
   </div>
 );
 
-export function TariffGrid({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function TariffGrid({ locale, t, stayModes }: { locale: Locale; t: Dictionary; stayModes: StayMode[] }) {
   const tf = t.tariff;
   const orderedModes = [...stayModes].sort((a, b) => a.priceKz - b.priceKz);
   return (
@@ -56,9 +56,9 @@ export function TariffGrid({ locale, t }: { locale: Locale; t: Dictionary }) {
   );
 }
 
-export function RoomCards({ locale, t, rooms }: { locale: Locale; t: Dictionary; rooms: RoomCatalogItem[] }) {
+export function RoomCards({ locale, t, rooms, stayModes }: { locale: Locale; t: Dictionary; rooms: RoomCatalogItem[]; stayModes: StayMode[] }) {
   const active = rooms.filter((room) => room.is_bookable && room.operational_status === "operational").slice(0, 1);
-  const mode = stayModes.find((item) => item.slug === "noturna")!;
+  const mode = stayModes.find((item) => item.slug === "noturna") ?? stayModes[0];
   const modelFeatures = locale === "pt"
     ? ["Wi-Fi", "Casa de banho privativa", "Cama de casal"]
     : ["Wi-Fi", "Private bathroom", "Double bed"];
@@ -85,7 +85,7 @@ export function RoomCards({ locale, t, rooms }: { locale: Locale; t: Dictionary;
           </ul>
         )}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-sand-deep/60 pt-5 mt-6">
-          <div><p className="font-meta text-xs uppercase tracking-wider text-stone">{mode.name[locale]}</p><p className="mt-1 font-serif text-2xl text-gold">{formatKz(mode.priceKz, locale)} <span className="font-sans text-xs text-stone">/ {locale === "pt" ? "quarto" : "room"}</span></p></div>
+          {mode && <div><p className="font-meta text-xs uppercase tracking-wider text-stone">{mode.name[locale]}</p><p className="mt-1 font-serif text-2xl text-gold">{formatKz(mode.priceKz, locale)} <span className="font-sans text-xs text-stone">/ {locale === "pt" ? "quarto" : "room"}</span></p></div>}
           {canBook ? <Link href={`/${locale}/reservas?room=${encodeURIComponent(room.id)}`} className="inline-flex min-h-11 items-center justify-center rounded-xs bg-ink px-5 text-xs font-meta font-medium uppercase tracking-wider text-ivory transition hover:bg-palm">{labels.select}</Link> : <span className="text-xs font-meta text-stone">{labels.unavailable}</span>}
         </div>
       </div>
