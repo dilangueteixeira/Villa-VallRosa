@@ -23,7 +23,7 @@ export const stayModes: {
   anyTime?: boolean; includes?: L;
 }[] = [
   { slug: "noturna", name: { pt: "Estadia noturna", en: "Overnight stay" }, priceKz: 20000, checkIn: "22:00", checkOut: "08:00" },
-  { slug: "24h", name: { pt: "Estadia de 24 horas", en: "24-hour stay" }, priceKz: 28000, checkIn: "12:00", checkOut: "12:00", includes: { pt: "Pequeno-almoço e utilização da piscina durante a estadia", en: "Breakfast and pool access throughout the stay" } },
+  { slug: "24h", name: { pt: "Estadia de 24 horas", en: "24-hour stay" }, priceKz: 28000, checkIn: "12:00", checkOut: "12:00", includes: { pt: "Pequeno-almoço e utilização da piscina nos horários de funcionamento", en: "Breakfast and pool access during opening hours" } },
   // 2 horas: o cliente escolhe a hora de entrada, a qualquer hora do dia.
   { slug: "2h", name: { pt: "Estadia de 2 horas", en: "2-hour stay" }, priceKz: 8000, checkIn: null, checkOut: null, anyTime: true },
 ];

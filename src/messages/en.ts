@@ -87,8 +87,8 @@ export const en: Dictionary = {
         title: "24-Hour Stay",
         price: "28,000 Kz",
         hours: "12:00 to 12:00 (next day)",
-        desc: "A stay from 12:00 to 12:00 the following day, including breakfast and use of the pool throughout the stay.",
-        features: ["Breakfast included", "Pool access throughout the stay", "Check-in at 12:00", "Check-out at 12:00 the following day"],
+        desc: "A stay from 12:00 to 12:00 the following day, including breakfast and pool access during opening hours.",
+        features: ["Breakfast included", "Pool access during opening hours", "Check-in at 12:00", "Check-out at 12:00 the following day"],
         cta: "Request 24h stay",
       },
       {

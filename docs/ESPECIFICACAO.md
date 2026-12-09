@@ -1,6 +1,6 @@
 # Villa Val Rosa Resort: especificação atualizada (v7)
 
-Estado: tarifas atualizadas. Regra comercial atual: estadia de 24 horas das 12:00 às 12:00 do dia seguinte, por 28.000 Kz, com pequeno-almoço e utilização da piscina durante a estadia. Morada "Zango 2", WhatsApp no mesmo número e notificações para o mesmo email.
+Estado: tarifas atualizadas. Regra comercial atual: estadia de 24 horas das 12:00 às 12:00 do dia seguinte, por 28.000 Kz, com pequeno-almoço e utilização da piscina nos horários de funcionamento. Morada "Zango 2", WhatsApp no mesmo número e notificações para o mesmo email.
 Incorpora as respostas às perguntas da v2 e da v3, o logótipo oficial e os dados de contacto. Substitui as secções "Quartos", "Sistema de reservas" e "Modelo da base de dados" da proposta inicial.
 
 ## 1. Dados comerciais confirmados
@@ -12,7 +12,7 @@ Incorpora as respostas às perguntas da v2 e da v3, o logótipo oficial e os dad
 | Modalidade | Preço | Entrada | Saída | Inclui |
 |---|---|---|---|---|
 | Estadia noturna | 20.000 Kz | 22:00 | 08:00 (dia seguinte) | |
-| Estadia de 24 horas | 28.000 Kz | 12:00 | 12:00 (dia seguinte) | Pequeno-almoço e utilização da piscina durante a estadia |
+| Estadia de 24 horas | 28.000 Kz | 12:00 | 12:00 (dia seguinte) | Pequeno-almoço e utilização da piscina nos horários de funcionamento |
 | Estadia de 2 horas | 8.000 Kz | Qualquer hora do dia (o cliente escolhe) | Início + 2 horas | |
 
 A estadia de 24 horas decorre das 12:00 às 12:00 do dia seguinte. O preço por período de 24 horas é 28.000 Kz.
@@ -183,7 +183,7 @@ Restrições:
 
 ## 10. Decisões confirmadas e pendências
 
-Confirmado: 24 h das 12:00 às 12:00, por 28.000 Kz, com pequeno-almoço e utilização da piscina durante a estadia; morada em Zango 2; o número da equipa tem WhatsApp; o email serve também para notificações; os nomes em inglês dos quartos e das modalidades são editáveis mais tarde no painel.
+Confirmado: 24 h das 12:00 às 12:00, por 28.000 Kz, com pequeno-almoço e utilização da piscina nos horários de funcionamento; morada em Zango 2; o número da equipa tem WhatsApp; o email serve também para notificações; os nomes em inglês dos quartos e das modalidades são editáveis mais tarde no painel.
 
 Pendências:
 1. Passo dos horários da estadia de 2 horas: qualquer minuto, hora a hora ou meia em meia hora?
