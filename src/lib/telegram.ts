@@ -119,7 +119,7 @@ export async function dispatchPaymentNotifications(limit = 10) {
       `Modalidade: ${escapeHtml(payload.stay_mode ?? "—")}`,
       `Entrada: ${date(payload.start_at)}`,
       `Saída: ${date(payload.end_at)}`,
-      `Valor: ${Number.isSafeInteger(payload.amount_kz) ? new Intl.NumberFormat("pt-PT").format(payload.amount_kz) + " Kz" : "—"}`,
+      `Valor: ${typeof payload.amount_kz === "number" && Number.isSafeInteger(payload.amount_kz) ? new Intl.NumberFormat("pt-PT").format(payload.amount_kz) + " Kz" : "—"}`,
       `Método: ${escapeHtml(payload.payment_method ?? "—")}`,
       `Estado: ${escapeHtml(payload.status ?? "—")}`,
       `<a href="${appBaseUrl}/admin?section=payments&payment=${encodeURIComponent(item.payment_id)}">Abrir pagamento no painel</a>`,

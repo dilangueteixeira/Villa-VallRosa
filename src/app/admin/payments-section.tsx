@@ -246,9 +246,8 @@ export default function PaymentsSection({ focusPaymentId = "" }: { focusPaymentI
   </section>;
 }
 
-function roomName(value: ReservationOption["rooms"] | Payment["reservations"]) {
-  const rooms = Array.isArray(value) ? value : value && "rooms" in value ? value.rooms : value;
-  return Array.isArray(rooms) ? rooms[0]?.name ?? "Quarto" : rooms?.name ?? "Quarto";
+function roomName(value: { name: string } | { name: string }[] | null | undefined) {
+  return (Array.isArray(value) ? value[0] : value)?.name ?? "Quarto";
 }
 
 function statusLabel(status: string) {
