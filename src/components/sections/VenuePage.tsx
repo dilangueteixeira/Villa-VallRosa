@@ -4,6 +4,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { Container, H2, Section } from "@/components/ui/Layout";
 import { BookingCta } from "./BookingCta";
+import { BackButton } from "@/components/layout/BackButton";
 import type { Picture } from "@/config/photos";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/messages/pt";
@@ -58,6 +59,7 @@ export function VenuePage({
             <div className="relative isolate min-h-[28rem] overflow-hidden bg-palm md:min-h-[38rem]">
               {lead && <Image src={lead.src} alt={lead.alt[locale]} fill priority sizes="100vw" className="object-cover" />}
               <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" aria-hidden="true" />
+              <BackButton locale={locale} label={t.common.back} overlay />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 md:p-14">
                 {kicker && <p className="mb-4 font-meta text-[10px] uppercase tracking-[0.22em] text-ivory/80">{kicker}</p>}
                 <h1 className="max-w-3xl font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[.84] tracking-tight text-ivory">{venue.title}</h1>
@@ -77,6 +79,7 @@ export function VenuePage({
     <>
       <header className="pt-24 pb-10 sm:pt-28 sm:pb-14">
         <Container>
+          <BackButton locale={locale} label={t.common.back} />
           <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
             <div className={`${imageOnLeft ? "md:order-2 md:col-span-7" : "md:col-span-5"} order-1`}>
               {kicker && <p className="mb-4 font-meta text-[10px] uppercase tracking-[0.22em] text-gold">{kicker}</p>}

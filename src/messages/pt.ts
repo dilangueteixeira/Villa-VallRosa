@@ -2,7 +2,7 @@ const pending = "Por confirmar";
 export const pt = {
   nav: { home: "Início", resort: "O Resort", pool: "Piscina", bar: "Bar", restaurant: "Restaurante", rooms: "Su\u00edtes", menuPage: "Card\u00e1pio", booking: "Reservas", contact: "Contactos", menu: "Menu", close: "Fechar", skip: "Saltar para o conteúdo" },
   common: {
-    book: "Pedir reserva", pending, provisional: "Conteúdo provisório",
+    book: "Pedir reserva", back: "Voltar", pending, provisional: "Conteúdo provisório",
     photo: "Fotografia por fornecer", language: "Idioma", viewMenu: "Ver card\u00e1pio", viewDrinks: "Ver bebidas", whatsappInfo: "Informações no WhatsApp", rights: "Todos os direitos reservados.", illustrative: "Imagens ilustrativas. Os pratos servidos podem variar.",
     viewRooms: "Ver quartos",
     ctaTitle: "Consulte as datas da sua estadia", ctaText: "Escolha a modalidade e as datas. A equipa confirma o pedido depois de validar a disponibilidade.",

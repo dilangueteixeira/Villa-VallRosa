@@ -20,7 +20,7 @@ export default async function Rooms({
 
   return (
     <>
-      <PageHero title={t.rooms.title} intro={t.rooms.intro} kicker={locale === "en" ? "Rooms & availability" : "Quartos & disponibilidade"} />
+      <PageHero locale={locale} backLabel={t.common.back} title={t.rooms.title} intro={t.rooms.intro} kicker={locale === "en" ? "Rooms & availability" : "Quartos & disponibilidade"} />
 
       <Section className="relative overflow-hidden">
         <div className="grid gap-5 border-b border-sand-deep pb-7 md:grid-cols-[1fr_auto] md:items-end">

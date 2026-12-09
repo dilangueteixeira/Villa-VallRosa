@@ -4,7 +4,7 @@ const pending = "To be confirmed";
 export const en: Dictionary = {
   nav: { home: "Home", resort: "The Resort", pool: "Pool", bar: "Bar", restaurant: "Restaurant", rooms: "Suites", menuPage: "Food & Drinks", booking: "Booking", contact: "Contact", menu: "Menu", close: "Close", skip: "Skip to content" },
   common: {
-    book: "Request a booking", pending, provisional: "Placeholder content",
+    book: "Request a booking", back: "Back", pending, provisional: "Placeholder content",
     photo: "Photo to be provided", language: "Language", viewMenu: "View menu", viewDrinks: "View drinks", whatsappInfo: "Information on WhatsApp", rights: "All rights reserved.", illustrative: "Illustrative images. Dishes served may vary.",
     viewRooms: "View rooms",
     ctaTitle: "Check dates for your stay", ctaText: "Choose your stay type and dates. The team will review availability before responding to your request.",

@@ -3,6 +3,7 @@ import { BarFilm } from "@/components/sections/BarFilm";
 import { BookingCta } from "@/components/sections/BookingCta";
 import { Button } from "@/components/ui/Button";
 import { Container, H2, Section } from "@/components/ui/Layout";
+import { BackButton } from "@/components/layout/BackButton";
 import { barPhotos } from "@/config/photos";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/messages/pt";
@@ -25,6 +26,7 @@ export function BarExperience({
     <>
       <header className="overflow-hidden bg-ivory pb-14 pt-24 sm:pb-20 sm:pt-28">
         <Container>
+          <BackButton locale={locale} label={t.common.back} />
           <div className="grid items-center gap-9 md:grid-cols-12 md:gap-12 lg:gap-16">
             <div className="bar-reveal order-1 mx-auto w-full max-w-[19rem] md:col-span-5 md:max-w-[25rem]">
               <div className="relative aspect-[9/16] overflow-hidden border border-sand-deep bg-ink shadow-xl shadow-brown/10">

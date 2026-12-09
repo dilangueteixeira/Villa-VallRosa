@@ -14,6 +14,8 @@ export default async function Booking({ params, searchParams }: { params: Promis
   return (
     <>
       <PageHero
+        locale={locale}
+        backLabel={t.common.back}
         title={t.booking.title}
         intro={t.booking.intro}
         kicker={locale === "en" ? "Reservations" : "Estadias & Disponibilidade"}

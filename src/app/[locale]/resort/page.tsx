@@ -2,6 +2,7 @@ import { getPage, makeMetadata } from "@/i18n/dictionaries";
 import { Photo } from "@/components/ui/Photo";
 import { Container, H2, Section } from "@/components/ui/Layout";
 import { BookingCta } from "@/components/sections/BookingCta";
+import { BackButton } from "@/components/layout/BackButton";
 import { poolPhotos } from "@/config/photos";
 import { site } from "@/config/site";
 
@@ -16,6 +17,7 @@ export default async function Resort({ params }: { params: Promise<{ locale: str
     <>
       <header className="pb-10 pt-24 sm:pb-14">
         <Container>
+          <BackButton locale={locale} label={t.common.back} />
           <div className="grid items-end gap-8 md:grid-cols-12 md:gap-12">
             <div className="pb-2 md:col-span-5">
               <p className="editorial-kicker mb-4 text-gold">{locale === "en" ? "Villa ValRosa · Luanda" : "Villa ValRosa · Luanda"}</p>

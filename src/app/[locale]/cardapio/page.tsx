@@ -12,7 +12,7 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
   const chip = "inline-flex min-h-10 items-center border-b border-sand-deep/80 px-1 text-sm text-ink transition-colors hover:border-gold hover:text-gold";
   return (
     <>
-      <PageHero title={m.title} intro={m.intro} kicker={locale === "en" ? "Restaurant & bar" : "Restaurante & bar"} />
+      <PageHero locale={locale} backLabel={t.common.back} title={m.title} intro={m.intro} kicker={locale === "en" ? "Restaurant & bar" : "Restaurante & bar"} />
       <div className="border-b border-sand-deep">
         <nav aria-label={m.jump} className="mx-auto flex max-w-6xl flex-wrap gap-3 px-5 py-4 sm:px-8">
           {menuSections.map((s) => <a key={s.slug} href={`#${s.slug}`} className={chip}>{titles[s.slug]}</a>)}

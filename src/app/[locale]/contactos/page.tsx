@@ -58,6 +58,8 @@ export default async function Contact({
   return (
     <>
       <PageHero
+        locale={locale}
+        backLabel={t.common.back}
         title={c.title}
         intro={c.intro}
         kicker={

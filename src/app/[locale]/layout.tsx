@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Villa ValRosa Resort", template: "%s | Villa ValRosa Resort" },
   description: "Resort em Zango 2, Luanda, Angola.",
+  icons: { icon: "/favicon-villa-valrosa.png" },
 };
 
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
