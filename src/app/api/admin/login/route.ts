@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (!baseUrl || !anonKey) return Response.json({ error: "Authentication is not configured" }, { status: 503 });
 
   try {

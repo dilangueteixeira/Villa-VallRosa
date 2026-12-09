@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     return privateJson({ error: "O link não contém uma sessão válida. Abra novamente o link recebido por email." }, { status: 400 });
   }
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (!baseUrl || !anonKey) return privateJson({ error: "A autenticação ainda não está configurada." }, { status: 503 });
   try {
     const response = await fetch(`${baseUrl}/auth/v1/user`, {

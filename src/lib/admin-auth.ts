@@ -51,7 +51,7 @@ async function requirePanelUser(request: Request): Promise<PanelUser | null> {
 
   const token = readAdminSession(request);
   const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
   if (!token || !baseUrl || !anonKey) return null;
   if (await rateLimitResponse(request, "admin-auth-validation", 120, 60)) return null;
   try {
