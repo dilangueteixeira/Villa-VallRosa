@@ -5,9 +5,8 @@ export type MenuItem = { name: string; priceKz: number; note?: L };
 export type MenuCategory = { slug: string; title: L; items: MenuItem[] };
 export type MenuSection = { slug: "restaurante" | "bar"; categories: MenuCategory[] };
 
-// Cardapio com os precos definitivos enviados pela gestao (kwanzas, sem centimos).
-// Os nomes dos pratos e das bebidas ficam como na carta; as notas tem traducao em ingles.
-// Na Fase 5 passa para a base de dados (tabela menu_items), editavel no painel.
+// Cardapio de recurso usado quando a tabela menu_catalog ainda não foi migrada
+// ou está indisponível. Depois da primeira gravação, o catálogo vem do Supabase.
 const l = (pt: string, en: string): L => ({ pt, en });
 const it = (name: string, priceKz: number, note?: L): MenuItem => ({ name, priceKz, note });
 const cat = (slug: string, pt: string, en: string, items: MenuItem[]): MenuCategory => ({ slug, title: l(pt, en), items });
@@ -85,7 +84,7 @@ export const menuSections: MenuSection[] = [
       cat("licores", "Licores", "Liqueurs", [
         it("Martini Rosso", 20000), it("Martini (dose)", 2500), it("Amarula (garrafa)", 16000), it("Amarula (dose)", 2000),
       ]),
-      cat("outras", "Outras bebidas", "Other drinks", [it("Gin Gordon original/Pink", 1500), it("Smirnoff Preta/Branca", 1500)]),
+      cat("outras", "Outras bebidas", "Other drinks", [it("Gin Gordon original/Pink", 2000), it("Smirnoff Preta/Branca", 2000)]),
       cat("cocktails", "Cocktails", "Cocktails", [it("Gin T\u00f3nico", 4500), it("Caipirinha", 3000), it("Maracuj\u00e1", 3000)]),
       cat("vinhos", "Vinhos", "Wines", [
         it("Silk Space", 18000), it("Fazenda Velha", 12000), it("Valmont", 1500),

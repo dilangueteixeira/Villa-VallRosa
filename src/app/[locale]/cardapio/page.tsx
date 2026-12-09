@@ -1,12 +1,13 @@
 import { getPage, makeMetadata } from "@/i18n/dictionaries";
 import { H2, Section } from "@/components/ui/Layout";
 import { PageHero } from "@/components/sections/PageHero";
-import { menuSections } from "@/config/menu";
+import { getPublicMenu } from "@/lib/public-menu";
 import { formatKz } from "@/lib/format";
 export const generateMetadata = makeMetadata("menuPage");
 
 export default async function MenuPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, t } = await getPage(params);
+  const menuSections = await getPublicMenu();
   const m = t.menuPage;
   const titles = { restaurante: m.restaurantTitle, bar: m.barTitle };
   const chip = "inline-flex min-h-10 items-center border-b border-sand-deep/80 px-1 text-sm text-ink transition-colors hover:border-gold hover:text-gold";
@@ -29,16 +30,17 @@ export default async function MenuPage({ params }: { params: Promise<{ locale: s
                 <section key={c.slug} id={`${s.slug}-${c.slug}`} className="scroll-mt-28">
                   <h3 className="border-b border-sand-deep pb-3 text-2xl sm:text-3xl">{c.title[locale]}</h3>
                   <ul className="divide-y divide-sand-deep/50">
-                    {c.items.map((item) => (
-                      <li key={item.name} className="py-3">
+                    {c.items.map((item, itemIndex) => {
+                      const note = item.note?.[locale]?.trim();
+                      return <li key={`${c.slug}-${itemIndex}`} className="py-3">
                         <div className="flex items-baseline gap-3">
                           <span className="text-ink">{item.name}</span>
                           <span aria-hidden="true" className="flex-1 border-b border-dotted border-sand-deep" />
                           <span className="whitespace-nowrap font-medium text-gold">{formatKz(item.priceKz, locale)}</span>
                         </div>
-                        {item.note && <p className="mt-1 text-sm leading-relaxed text-stone">{item.note[locale]}</p>}
-                      </li>
-                    ))}
+                        {note && <p className="mt-1 text-sm leading-relaxed text-stone">{note}</p>}
+                      </li>;
+                    })}
                   </ul>
                 </section>
               ))}
