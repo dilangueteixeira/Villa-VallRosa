@@ -73,11 +73,11 @@ export const PartnersSection: FC<PartnersSectionProps> = ({
 
         {/* 3. Grelha responsiva de logótipos parceiros */}
         <div className="mt-10 sm:mt-12 md:mt-16 max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 md:gap-10 items-center justify-items-center">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4 md:gap-10 items-center justify-items-center">
             {partnerLogos.map((partner) => (
               <div
                 key={partner.name}
-                className="group relative flex h-14 sm:h-16 md:h-20 w-full items-center justify-center px-4 py-2 transition-all duration-300 hover:scale-105"
+                className="group relative mx-auto flex h-14 sm:h-16 md:h-20 w-full max-w-[14rem] items-center justify-center px-4 py-2 transition-all duration-300 hover:scale-105"
               >
                 <div className="relative h-10 sm:h-12 md:h-14 w-full flex items-center justify-center">
                   <Image
