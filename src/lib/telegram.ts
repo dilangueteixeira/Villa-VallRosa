@@ -42,13 +42,15 @@ const label: Record<string, string> = {
   booking_changed: "Reserva alterada",
 };
 
-export async function dispatchReservationNotifications(limit = 10) {
+export async function dispatchReservationNotifications(limit = 10, reservationId?: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   const appBaseUrl = process.env.APP_BASE_URL?.replace(/\/$/, "");
   if (!token || !chatId || !appBaseUrl) return { sent: 0, failed: 0, skipped: true };
   supabaseAdminConfig();
-  const items = await supabaseRpc<OutboxItem[]>("claim_notification_outbox", { p_limit: limit });
+  const items = reservationId
+    ? await supabaseRpc<OutboxItem[]>("claim_reservation_notification_outbox", { p_reservation_id: reservationId, p_limit: limit })
+    : await supabaseRpc<OutboxItem[]>("claim_notification_outbox", { p_limit: limit });
   let sent = 0;
   let failed = 0;
 

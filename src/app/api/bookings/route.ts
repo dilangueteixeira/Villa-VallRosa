@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     });
 
     // The request is already stored: sending is bounded and cannot change its status.
-    await dispatchReservationNotifications(1).catch((error) => console.error("Telegram notification dispatch failed", safeErrorTag(error)));
+    await dispatchReservationNotifications(1, reservation.id).catch((error) => console.error("Telegram notification dispatch failed", safeErrorTag(error)));
     return Response.json({ bookingCode: reservation.booking_code, status: reservation.status }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not create booking request";
