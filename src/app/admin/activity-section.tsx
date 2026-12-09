@@ -28,6 +28,7 @@ const eventLabels: Record<string, string> = {
   room_updated: "Quarto atualizado",
   room_block_created: "Bloqueio de quarto criado",
   customer_updated: "Ficha de cliente atualizada",
+  contact_logged: "Contacto ou nota registada",
   payment_recorded: "Pagamento registado",
   payment_verified: "Pagamento verificado",
   payment_voided: "Pagamento anulado",
@@ -84,13 +85,14 @@ export default function ActivitySection() {
     <div className="divide-y divide-sand-deep/60 border-y border-sand-deep/70 bg-paper">
       {filtered.map(event=>{
         const actor = event.actorEmail ?? members.find(member=>member.id===event.actorId)?.email ?? (event.actorId?`Utilizador ${event.actorId.slice(0,8)}`:"Sistema");
-        const subject = event.reference?`Reserva ${event.reference}`:event.entityType==="team_member"?String(event.details.email??"Conta da equipa"):event.entityType==="room"?"Quarto":event.entityType==="room_block"?"Bloqueio de quarto":event.entityType==="customer"?"Cliente":event.entityType==="payment"&&typeof event.details.bookingCode==="string"?`Reserva ${event.details.bookingCode}`:event.entityType==="payment_method"?`Método: ${String(event.details.name??"pagamento")}`:event.entityType;
+        const subject = event.reference?`Reserva ${event.reference}`:event.entityType==="team_member"?String(event.details.email??"Conta da equipa"):event.entityType==="room"?"Quarto":event.entityType==="room_block"?"Bloqueio de quarto":event.entityType==="customer"?"Cliente":(event.entityType==="payment"||event.entityType==="contact")&&typeof event.details.bookingCode==="string"?`Reserva ${event.details.bookingCode}`:event.entityType==="payment_method"?`Método: ${String(event.details.name??"pagamento")}`:event.entityType==="contact"?"Contacto de cliente":event.entityType;
         const status = typeof event.details.status === "string" ? event.details.status : "";
         const reason = typeof event.details.reason === "string" ? event.details.reason : "";
         const changedFields = Array.isArray(event.details.changedFields) ? event.details.changedFields.filter((value): value is string => typeof value === "string").map(fieldLabel) : [];
         const paymentDetails = event.entityType === "payment" ? [typeof event.details.amountKz === "number" ? `${new Intl.NumberFormat("pt-PT").format(event.details.amountKz)} Kz` : "", typeof event.details.method === "string" ? event.details.method : ""].filter(Boolean).join(" · ") : "";
+        const contactDetails = event.entityType === "contact" ? [typeof event.details.channel === "string" ? event.details.channel : "", typeof event.details.direction === "string" ? event.details.direction : ""].filter(Boolean).join(" · ") : "";
         return <article key={event.id} className="grid gap-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_190px] sm:items-start">
-          <div><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-brown">{eventLabels[event.eventType]??event.eventType.replaceAll("_"," ")}</h3>{status&&<span className="rounded-full bg-sand/70 px-2 py-0.5 text-[10px] text-stone">{statusLabel(status)}</span>}</div><p className="mt-1 text-xs text-stone">{subject}{event.entityId&&!event.reference?` · ${event.entityId.slice(0,8)}`:""}</p>{paymentDetails&&<p className="mt-2 text-xs text-stone">{paymentDetails}</p>}{changedFields.length>0&&<p className="mt-2 text-xs text-stone">Campos alterados: {changedFields.join(", ")}</p>}{reason&&<p className="mt-2 border-l border-terracotta/50 pl-2 text-xs text-stone">Motivo: {reason}</p>}</div>
+          <div><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-medium text-brown">{eventLabels[event.eventType]??event.eventType.replaceAll("_"," ")}</h3>{status&&<span className="rounded-full bg-sand/70 px-2 py-0.5 text-[10px] text-stone">{statusLabel(status)}</span>}</div><p className="mt-1 text-xs text-stone">{subject}{event.entityId&&!event.reference?` · ${event.entityId.slice(0,8)}`:""}</p>{paymentDetails&&<p className="mt-2 text-xs text-stone">{paymentDetails}</p>}{contactDetails&&<p className="mt-2 text-xs text-stone">{contactDetails}</p>}{changedFields.length>0&&<p className="mt-2 text-xs text-stone">Campos alterados: {changedFields.join(", ")}</p>}{reason&&<p className="mt-2 border-l border-terracotta/50 pl-2 text-xs text-stone">Motivo: {reason}</p>}</div>
           <div className="text-[11px] text-stone sm:text-right"><p className="font-medium text-ink">{actor}</p><p className="mt-1">{formatInstant(event.occurredAt)}</p>{event.actorRole&&<p className="mt-1">{event.actorRole==="admin"?"Administrador":"Operações"}</p>}</div>
         </article>;
       })}

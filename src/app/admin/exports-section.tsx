@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { currentLuandaIsoWeek, getWeeklyPeriod } from "@/lib/weekly-export";
 
-type ExportKind = "reservations" | "payments" | "activities";
+type ExportKind = "reservations" | "payments" | "contacts" | "activities";
 
 const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-palm-soft disabled:cursor-wait disabled:opacity-60";
 
@@ -31,7 +31,7 @@ export default function ExportsSection() {
       const objectUrl = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = objectUrl;
-      const fileLabel = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : "atividades";
+      const fileLabel = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : kind === "contacts" ? "contactos" : "atividades";
       link.download = `villa-valrosa-${fileLabel}-${week}.csv`;
       document.body.append(link);
       link.click();
@@ -48,7 +48,7 @@ export default function ExportsSection() {
     <header>
       <p className="font-meta text-[10px] uppercase tracking-[.16em] text-gold">Arquivo operacional</p>
       <h2 className="mt-1 font-serif text-2xl text-brown">Exportações semanais</h2>
-      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone">Descarregue as reservas criadas e as atividades registadas numa semana. As datas e horas dos ficheiros usam o fuso de Luanda.</p>
+      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone">Descarregue reservas, pagamentos, contactos e atividades de uma semana. As datas e horas dos ficheiros usam o fuso de Luanda.</p>
     </header>
 
     <div className="grid gap-5 xl:grid-cols-[minmax(260px,.7fr)_minmax(0,1.3fr)]">
@@ -61,6 +61,15 @@ export default function ExportsSection() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <h3 className="mt-2 font-serif text-xl text-brown">Conversas e contactos</h3>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui data, cliente ou reserva, canal, assunto, nota operacional e autoria.</p>
+          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("contacts")} className={`${buttonClass} mt-5 w-full`}>
+            {busy === "contacts" ? "A preparar…" : "Descarregar contactos CSV"}
+          </button>
+        </article>
+
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
           <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Pagamentos registados</h3>
@@ -95,7 +104,7 @@ export default function ExportsSection() {
       <a aria-disabled={!period} tabIndex={period ? undefined : -1} href={period ? `/admin/exportacoes/imprimir?week=${encodeURIComponent(week)}` : undefined} target="_blank" rel="noreferrer" className={`mt-3 inline-flex min-h-10 items-center rounded border border-sand-deep px-4 py-2 font-medium text-brown hover:bg-sand/40 ${!period ? "pointer-events-none opacity-50" : ""}`}>
         Abrir relatório imprimível
       </a>
-      <p className="mt-4">Os dados só são obtidos por administradores. O relatório imprimível inclui reservas, pagamentos e atividades; conversas ainda não têm um registo próprio para exportar.</p>
+      <p className="mt-4">Os dados só são obtidos por administradores. O relatório imprimível inclui reservas, pagamentos, contactos e atividades.</p>
     </div>
   </section>;
 }
