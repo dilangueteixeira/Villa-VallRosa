@@ -81,12 +81,12 @@ export const pt = {
       },
       {
         slug: "24h",
-        badge: "Inclui Pequeno-Almoço e Piscina Livre",
+        badge: "Inclui Pequeno-Almoço e Utilização da Piscina",
         title: "Estadia de 24 Horas",
-        price: "25.000 Kz",
+        price: "28.000 Kz",
         hours: "12:00 às 12:00 (dia seguinte)",
-        desc: "Estadia das 12:00 às 12:00 do dia seguinte, com pequeno-almoço e acesso livre à piscina durante o horário de funcionamento.",
-        features: ["Pequeno-almoço incluído", "Acesso livre à piscina", "Entrada às 12:00", "Saída às 12:00 do dia seguinte"],
+        desc: "Estadia das 12:00 às 12:00 do dia seguinte, com pequeno-almoço e utilização da piscina durante toda a estadia.",
+        features: ["Pequeno-almoço incluído", "Utilização da piscina durante a estadia", "Entrada às 12:00", "Saída às 12:00 do dia seguinte"],
         cta: "Pedir estadia 24h",
       },
       {

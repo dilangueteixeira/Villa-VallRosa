@@ -1,6 +1,6 @@
-# Villa Val Rosa Resort: especificação atualizada (v6)
+# Villa Val Rosa Resort: especificação atualizada (v7)
 
-Estado: **Fase 2 implementada** (inglês, Kz, tarifário real, contactos e mapa; reservas apenas visual). Decisões finais registadas: 24 h com entrada às 12:30 e saída às 12:00 (nome "24 horas" mantido), morada "Zango 2", WhatsApp no mesmo número e notificações para o mesmo email.
+Estado: tarifas atualizadas. Regra comercial atual: estadia de 24 horas das 12:00 às 12:00 do dia seguinte, por 28.000 Kz, com pequeno-almoço e utilização da piscina durante a estadia. Morada "Zango 2", WhatsApp no mesmo número e notificações para o mesmo email.
 Incorpora as respostas às perguntas da v2 e da v3, o logótipo oficial e os dados de contacto. Substitui as secções "Quartos", "Sistema de reservas" e "Modelo da base de dados" da proposta inicial.
 
 ## 1. Dados comerciais confirmados
@@ -12,10 +12,10 @@ Incorpora as respostas às perguntas da v2 e da v3, o logótipo oficial e os dad
 | Modalidade | Preço | Entrada | Saída | Inclui |
 |---|---|---|---|---|
 | Estadia noturna | 20.000 Kz | 22:00 | 08:00 (dia seguinte) | |
-| Estadia de 24 horas | 25.000 Kz | 12:30 | 12:00 (dia seguinte) | Pequeno-almoço |
+| Estadia de 24 horas | 28.000 Kz | 12:00 | 12:00 (dia seguinte) | Pequeno-almoço e utilização da piscina durante a estadia |
 | Estadia de 2 horas | 8.000 Kz | Qualquer hora do dia (o cliente escolhe) | Início + 2 horas | |
 
-A entrada da estadia de 24 horas passou para as 12:30, para caber a limpeza de 30 minutos entre duas estadias seguidas. A estadia dura, na prática, 23 h 30 min. O nome comercial "24 horas" mantém-se (confirmado).
+A estadia de 24 horas decorre das 12:00 às 12:00 do dia seguinte. O preço por período de 24 horas é 28.000 Kz.
 
 **Regras operacionais confirmadas:**
 
@@ -47,7 +47,7 @@ Todos estes valores são configuração (`resort_settings`, `stay_modes`, `rooms
 
 | Tema | v3 | v4 |
 |---|---|---|
-| Entrada da 24 h | 12:00 | **12:30** (resolve o conflito com a limpeza) |
+| Entrada da 24 h | 12:30 (versão anterior) | **12:00 (regra atual)** |
 | Antecedência | A confirmar | **24 h antes do início** |
 | Máximo por pedido | 7 dias | **Sem limite de duração** (removido) |
 | 2 horas | Horário a definir | **Qualquer hora do dia**; o cliente escolhe a hora de entrada |
@@ -58,14 +58,14 @@ Todos estes valores são configuração (`resort_settings`, `stay_modes`, `rooms
 
 **4.1 Intervalos reais.** Cada pedido ocupa um intervalo `[início, fim)` num quarto, em fuso `Africa/Luanda` (UTC+1, sem hora de verão). Com `N` períodos (`units`):
 - Noturna: da data escolhida às 22:00 até `N` dias depois às 08:00.
-- 24 horas: da data escolhida às 12:30 até `N` dias depois às 12:00.
+- 24 horas: da data escolhida às 12:00 até `N` dias depois às 12:00.
 - 2 horas: da hora escolhida (qualquer hora do dia) até início + `2N` horas, podendo atravessar a meia-noite.
 - Num pedido de vários períodos, o quarto fica reservado sem interrupção, mesmo durante o dia entre duas noites.
 
-**4.2 Limpeza e sobreposição.** O quarto fica ocupado de `início` até `fim + 30 min`. A base de dados impede dois pedidos `pendente` ou `confirmado` sobrepostos no mesmo quarto (restrição de exclusão), mesmo com pedidos simultâneos. Bloqueios manuais também impedem reservas. Consequências, no mesmo quarto:
+**4.2 Limpeza e sobreposição.** A base de dados impede dois pedidos `pendente` ou `confirmado` com períodos sobrepostos no mesmo quarto. Bloqueios administrativos também impedem reservas. Quando a operação precisar de tempo para limpeza, a equipa deve registar um bloqueio para esse período. Consequências, no mesmo quarto:
 - Noturna termina às 08:00; o quarto volta a estar livre às 08:30.
-- 24 h termina às 12:00; o quarto volta a estar livre às 12:30, a hora de entrada da 24 h seguinte. **Duas 24 h seguidas já são compatíveis.**
-- Entre as 08:30 e as 12:30 de um dia sem outra estadia, e depois de uma 24 h, fica livre até às 22:00 para uma noturna.
+- A estadia de 24 h termina às 12:00 e a seguinte pode começar às 12:00, se a operação do quarto o permitir.
+- Um período só fica indisponível quando há uma reserva ou bloqueio administrativo registado no calendário.
 - Antes de uma noturna às 22:00, uma estadia de 2 horas tem de acabar às 21:30.
 
 **4.3 Capacidade.** Um quarto só aparece se `max_guests` for igual ou superior ao número de hóspedes. Com a capacidade atual, o formulário aceita 1 ou 2 hóspedes. Um quarto novo sem capacidade definida não pode ser ativado para reservas.
@@ -90,7 +90,7 @@ Todos estes valores são configuração (`resort_settings`, `stay_modes`, `rooms
 | inclusions | jsonb | `{"pt": [...], "en": [...]}`, ex.: pequeno-almoço |
 | kind | enum | `fixed_window` ou `flexible_slot` |
 | price_kz | integer | ≥ 0; preço por quarto e por período |
-| check_in_time, check_out_time | time | só `fixed_window` (22:00/08:00 e 12:30/12:00) |
+| check_in_time, check_out_time | time | só `fixed_window` (22:00/08:00 e 12:00/12:00) |
 | end_day_offset | smallint | 1 nas duas modalidades fixas |
 | duration_minutes | integer | só `flexible_slot` (120) |
 | slot_mode | enum | `client_picks` (previsto) ou `admin_assigns` |
@@ -183,7 +183,7 @@ Restrições:
 
 ## 10. Decisões confirmadas e pendências
 
-Confirmado: 24 h das 12:30 às 12:00 com o nome "24 horas"; morada em Zango 2; o número da equipa tem WhatsApp; o email serve também para notificações; os nomes em inglês dos quartos e das modalidades são editáveis mais tarde no painel.
+Confirmado: 24 h das 12:00 às 12:00, por 28.000 Kz, com pequeno-almoço e utilização da piscina durante a estadia; morada em Zango 2; o número da equipa tem WhatsApp; o email serve também para notificações; os nomes em inglês dos quartos e das modalidades são editáveis mais tarde no painel.
 
 Pendências:
 1. Passo dos horários da estadia de 2 horas: qualquer minuto, hora a hora ou meia em meia hora?

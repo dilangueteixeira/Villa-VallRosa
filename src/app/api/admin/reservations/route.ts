@@ -1,10 +1,14 @@
+import { after } from "next/server";
 import { isReadOnlyAdminBypass, requireAdmin, requireReservationStaff } from "@/lib/admin-auth";
 import { supabaseAdminConfig, supabaseRpc } from "@/lib/supabase-server";
 import { dispatchReservationNotifications } from "@/lib/telegram";
+import { dispatchCustomerReservationEmails } from "@/lib/customer-email";
 import { canRequestReservationUpdate } from "@/lib/reservation-permissions.mjs";
 import { isIsoDateTime, isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
+export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Invalid request origin" }, { status: 403 });
@@ -27,14 +31,19 @@ export async function POST(request: Request) {
     && ["pending", "confirmed"].includes(String(body.status));
   if (!valid) return privateJson({ error: "Please review the manual reservation details" }, { status: 400 });
   try {
-    const reservation = await supabaseRpc<unknown>("admin_create_reservation", {
+    const reservation = await supabaseRpc<{ id: string }>("admin_create_reservation", {
       p_room_id: body.roomId, p_start_at: body.startAt, p_end_at: body.endAt ?? null,
       p_stay_mode: body.stayMode, p_guest_count: body.guestCount, p_guest_name: (body.guestName as string).trim(),
       p_guest_email: typeof body.guestEmail === "string" ? body.guestEmail.trim() : null,
       p_guest_phone: (body.guestPhone as string).trim(), p_guest_notes: typeof body.guestNotes === "string" ? body.guestNotes.trim() : null,
       p_status: body.status, p_actor_id: admin.id,
     });
-    await dispatchReservationNotifications(1).catch(error => console.error("Manual reservation Telegram dispatch failed", safeErrorTag(error)));
+    after(async () => {
+      await Promise.all([
+        dispatchReservationNotifications(10, reservation.id).catch(error => console.error("Manual reservation Telegram dispatch failed", safeErrorTag(error))),
+        dispatchCustomerReservationEmails(10, reservation.id).catch(error => console.error("Manual reservation email dispatch failed", safeErrorTag(error))),
+      ]);
+    });
     return privateJson({ reservation }, { status: 201 });
   } catch (error) {
     const reason = error instanceof Error ? error.message : "Could not create reservation";
@@ -108,6 +117,12 @@ export async function PATCH(request: Request) {
         p_reservation_id: body.id, p_room_id: body.roomId, p_start_at: body.startAt,
         p_stay_mode: body.stayMode, p_actor_id: actor.id, p_end_at: body.endAt ?? null,
       });
+      after(async () => {
+        await Promise.all([
+          dispatchReservationNotifications(10, body.id as string).catch(error => console.error("Rescheduled reservation Telegram dispatch failed", safeErrorTag(error))),
+          dispatchCustomerReservationEmails(10, body.id as string).catch(error => console.error("Rescheduled reservation email dispatch failed", safeErrorTag(error))),
+        ]);
+      });
       return privateJson({ reservation });
     }
     if (!["confirmed", "rejected", "cancelled"].includes(String(body.status))) {
@@ -122,6 +137,12 @@ export async function PATCH(request: Request) {
       p_actor_id: actor.id,
       p_actor_role: actor.role,
       p_reason: body.status === "cancelled" ? (body.reason as string).trim() : null,
+    });
+    after(async () => {
+      await Promise.all([
+        dispatchReservationNotifications(10, body.id as string).catch(error => console.error("Reservation status Telegram dispatch failed", safeErrorTag(error))),
+        dispatchCustomerReservationEmails(10, body.id as string).catch(error => console.error("Reservation status email dispatch failed", safeErrorTag(error))),
+      ]);
     });
     return privateJson({ reservation });
   } catch (error) {

@@ -1,8 +1,11 @@
+import { after } from "next/server";
 import { supabaseRpc } from "@/lib/supabase-server";
 import { dispatchReservationNotifications } from "@/lib/telegram";
+import { dispatchCustomerReservationEmails } from "@/lib/customer-email";
 import { isIsoDateTime, isUuid, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
-export const maxDuration = 15;
+export const maxDuration = 30;
+export const runtime = "nodejs";
 
 type BookingRequest = {
   requestKey?: string;
@@ -12,7 +15,7 @@ type BookingRequest = {
   stayMode?: string;
   guestCount?: number;
   guestName?: string;
-  guestEmail?: string;
+  guestEmail: string;
   guestPhone?: string;
   guestNotes?: string;
 };
@@ -30,7 +33,7 @@ export async function POST(request: Request) {
     && (body.stayMode === "24h" ? isIsoDateTime(body.endAt) : body.endAt == null)
     && typeof body.guestName === "string" && body.guestName.trim().length >= 2 && body.guestName.length <= 160
     && typeof body.guestPhone === "string" && body.guestPhone.trim().length >= 4 && body.guestPhone.length <= 60
-    && (body.guestEmail == null || (typeof body.guestEmail === "string" && body.guestEmail.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.guestEmail.trim())))
+    && typeof body.guestEmail === "string" && body.guestEmail.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.guestEmail.trim())
     && (body.guestNotes == null || (typeof body.guestNotes === "string" && body.guestNotes.length <= 2000));
   if (!valid) return Response.json({ error: "Please review the booking details" }, { status: 400 });
   const guestName = body.guestName!.trim();
@@ -50,8 +53,13 @@ export async function POST(request: Request) {
       p_guest_notes: typeof body.guestNotes === "string" ? body.guestNotes.trim() : null,
     });
 
-    // The request is already stored: sending is bounded and cannot change its status.
-    await dispatchReservationNotifications(1, reservation.id).catch((error) => console.error("Telegram notification dispatch failed", safeErrorTag(error)));
+    // Keep the response quick; notification delivery continues after the response and cannot change the reservation.
+    after(async () => {
+      await Promise.all([
+        dispatchReservationNotifications(1, reservation.id).catch((error) => console.error("Telegram notification dispatch failed", safeErrorTag(error))),
+        dispatchCustomerReservationEmails(1, reservation.id).catch((error) => console.error("Customer reservation email dispatch failed", safeErrorTag(error))),
+      ]);
+    });
     return Response.json({ bookingCode: reservation.booking_code, status: reservation.status }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not create booking request";

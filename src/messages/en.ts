@@ -83,12 +83,12 @@ export const en: Dictionary = {
       },
       {
         slug: "24h",
-        badge: "Includes Breakfast & Free Pool Access",
+        badge: "Breakfast & Pool Access Included",
         title: "24-Hour Stay",
-        price: "25,000 Kz",
+        price: "28,000 Kz",
         hours: "12:00 to 12:00 (next day)",
-        desc: "A stay from 12:00 to 12:00 the following day, with breakfast and free pool access during pool opening hours.",
-        features: ["Breakfast included", "Free pool access", "Check-in at 12:00", "Check-out at 12:00 the following day"],
+        desc: "A stay from 12:00 to 12:00 the following day, including breakfast and use of the pool throughout the stay.",
+        features: ["Breakfast included", "Pool access throughout the stay", "Check-in at 12:00", "Check-out at 12:00 the following day"],
         cta: "Request 24h stay",
       },
       {
