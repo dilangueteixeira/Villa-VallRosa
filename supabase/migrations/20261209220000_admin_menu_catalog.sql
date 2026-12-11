@@ -70,9 +70,11 @@ begin
           or jsonb_typeof(v_item->'name') is distinct from 'string'
           or length(trim(v_item->>'name')) not between 1 and 120
           or jsonb_typeof(v_item->'priceKz') is distinct from 'number'
-          or case when (v_item->>'priceKz') ~ '^[0-9]{1,10}$' then (v_item->>'priceKz')::numeric not between 1 and 1000000000 else true end
           or (v_item ? 'note' and jsonb_typeof(v_item->'note') not in ('object', 'null')) then
           raise exception 'Invalid menu item' using errcode = '22023';
+        end if;
+        if (v_item->>'priceKz')::numeric not between 1 and 1000000000 then
+          raise exception 'Invalid menu item price' using errcode = '22023';
         end if;
         if jsonb_typeof(v_item->'note') = 'object'
           and (jsonb_typeof(v_item->'note'->'pt') is distinct from 'string'
