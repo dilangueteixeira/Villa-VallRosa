@@ -17,7 +17,7 @@ Este dossier acompanha, fase a fase, a auditoria solicitada em `docs/SECURITY-AU
 |---|---|---|
 | 1 — Arquitetura e superfície de ataque | [fase-01-arquitetura.md](fase-01-arquitetura.md) | Concluída, inspeção local |
 | 2 — Modelação de ameaças | [fase-02-ameacas.md](fase-02-ameacas.md) | Concluída, hipóteses para validação técnica |
-| 3 — Revisão estática do código | [fase-03-revisao-estatica.md](fase-03-revisao-estatica.md) | Por iniciar |
+| 3 — Revisão estática do código | [fase-03-revisao-estatica.md](fase-03-revisao-estatica.md) | Concluída, findings registados |
 | 4 — Dependências e segredos | [fase-04-dependencias-segredos.md](fase-04-dependencias-segredos.md) | Por iniciar |
 | 5 — Autenticação, APIs e base de dados | [fase-05-identidade-api-base-dados.md](fase-05-identidade-api-base-dados.md) | Por iniciar |
 | 6 — Infraestrutura e fornecedores | [fase-06-infraestrutura.md](fase-06-infraestrutura.md) | Por iniciar |
