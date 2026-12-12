@@ -2,8 +2,10 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { privateJson, rateLimitResponse, safeErrorTag } from "@/lib/request-security";
 import { supabaseAdminConfig } from "@/lib/supabase-server";
 import { formatLuandaDateTime, getWeeklyPeriod, weeklyContactChannelLabel, weeklyContactDirectionLabel, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyActivity, type WeeklyContactLog, type WeeklyExportData, type WeeklyPayment, type WeeklyReservation } from "@/lib/weekly-export";
+import { createWeeklyXlsx, type XlsxTable } from "@/lib/weekly-xlsx";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const PAGE_SIZE = 1000;
 const MAX_ROWS_PER_QUERY = 10000;
@@ -312,6 +314,102 @@ function csvResponse(content: string, filename: string): Response {
   });
 }
 
+function xlsxDateTime(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.valueOf())) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Luanda",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const fields = Object.fromEntries(parts.map((part) => [part.type, Number(part.value)]));
+  const luandaAsUtc = Date.UTC(fields.year, fields.month - 1, fields.day, fields.hour, fields.minute, fields.second);
+  return (luandaAsUtc - Date.UTC(1899, 11, 30)) / 86_400_000;
+}
+
+function reservationsXlsx(rows: WeeklyReservation[]): XlsxTable {
+  return {
+    title: "Reservas semanais",
+    columns: [
+      { header: "Código", width: 18 }, { header: "Estado", width: 16 }, { header: "Quarto", width: 24 },
+      { header: "Modalidade", width: 23 }, { header: "Entrada · Luanda", width: 21, format: "dateTime" },
+      { header: "Saída · Luanda", width: 21, format: "dateTime" }, { header: "Hóspedes", width: 12, format: "integer" },
+      { header: "Nome do cliente", width: 27 }, { header: "Telefone", width: 19 }, { header: "Email", width: 30 },
+      { header: "Observações", width: 42 }, { header: "Pedido registado · Luanda", width: 25, format: "dateTime" },
+    ],
+    rows: rows.map((row) => [
+      row.bookingCode, weeklyStatusLabel(row.status), row.room, row.stayMode, xlsxDateTime(row.checkIn), xlsxDateTime(row.checkOut),
+      row.guestCount, row.guestName, row.guestPhone, row.guestEmail, row.guestNotes, xlsxDateTime(row.createdAt),
+    ]),
+  };
+}
+
+function paymentsXlsx(rows: WeeklyPayment[]): XlsxTable {
+  return {
+    title: "Pagamentos semanais",
+    columns: [
+      { header: "Código da reserva", width: 21 }, { header: "Cliente", width: 27 }, { header: "Método", width: 22 },
+      { header: "Valor · Kz", width: 18, format: "currency" }, { header: "Estado", width: 17 }, { header: "Referência", width: 24 },
+      { header: "Registado por", width: 30 }, { header: "Registado em · Luanda", width: 24, format: "dateTime" },
+      { header: "Verificado por", width: 30 }, { header: "Verificado em · Luanda", width: 24, format: "dateTime" },
+      { header: "Anulado por", width: 30 }, { header: "Motivo da anulação", width: 38 },
+    ],
+    rows: rows.map((row) => [
+      row.bookingCode, row.guestName, row.paymentMethod, row.amountKz, weeklyPaymentStatusLabel(row.status), row.reference,
+      row.recordedByEmail, xlsxDateTime(row.createdAt), row.verifiedByEmail, xlsxDateTime(row.verifiedAt), row.voidedByEmail, row.voidReason,
+    ]),
+  };
+}
+
+function contactsXlsx(rows: WeeklyContactLog[]): XlsxTable {
+  return {
+    title: "Contactos e conversas",
+    columns: [
+      { header: "Data e hora · Luanda", width: 24, format: "dateTime" }, { header: "Cliente / reserva", width: 34 },
+      { header: "Canal", width: 18 }, { header: "Tipo", width: 18 }, { header: "Assunto", width: 32 },
+      { header: "Nota operacional", width: 56 }, { header: "Registado por", width: 30 },
+    ],
+    rows: rows.map((row) => [
+      xlsxDateTime(row.occurredAt), row.linkedRecord, weeklyContactChannelLabel(row.channel), weeklyContactDirectionLabel(row.direction),
+      row.subject, row.note, row.recordedByEmail,
+    ]),
+  };
+}
+
+function activitiesXlsx(rows: WeeklyActivity[]): XlsxTable {
+  return {
+    title: "Histórico de atividades",
+    columns: [
+      { header: "Data e hora · Luanda", width: 24, format: "dateTime" }, { header: "Evento", width: 34 },
+      { header: "Registo", width: 22 }, { header: "Referência", width: 24 }, { header: "Utilizador", width: 34 },
+      { header: "Função", width: 18 }, { header: "Detalhes", width: 58 },
+    ],
+    rows: rows.map((row) => [
+      xlsxDateTime(row.occurredAt), weeklyEventLabel(row.eventType), weeklyEntityLabel(row.entityType), row.reference,
+      row.actorEmail ?? row.actorId ?? "Sistema", row.actorRole,
+      Object.entries(row.details).map(([key, value]) => `${key.replaceAll("_", " ")}: ${typeof value === "string" ? value : JSON.stringify(value)}`).join(" · "),
+    ]),
+  };
+}
+
+function xlsxResponse(content: Buffer, filename: string): Response {
+  return new Response(new Uint8Array(content), {
+    headers: {
+      "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "private, no-store, max-age=0",
+      Pragma: "no-cache",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 export async function GET(request: Request) {
   const admin = await requireAdmin(request);
   if (!admin) return privateJson({ error: "Acesso de administrador necessário." }, { status: 401 });
@@ -324,10 +422,27 @@ export async function GET(request: Request) {
   if (!period) return privateJson({ error: "Escolhe uma semana válida." }, { status: 400 });
   const format = url.searchParams.get("format") ?? "json";
   const type = url.searchParams.get("type") ?? "reservations";
-  if (format !== "json" && format !== "csv") return privateJson({ error: "Formato de exportação inválido." }, { status: 400 });
-  if (format === "csv" && type !== "reservations" && type !== "payments" && type !== "contacts" && type !== "activities") return privateJson({ error: "Tipo de exportação inválido." }, { status: 400 });
+  if (format !== "json" && format !== "csv" && format !== "xlsx") return privateJson({ error: "Formato de exportação inválido." }, { status: 400 });
+  if ((format === "csv" || format === "xlsx") && type !== "reservations" && type !== "payments" && type !== "contacts" && type !== "activities") return privateJson({ error: "Tipo de exportação inválido." }, { status: 400 });
 
   try {
+    const generatedAt = formatLuandaDateTime(new Date().toISOString());
+    if (format === "xlsx" && type === "reservations") {
+      const reservations = await loadReservations(period.startAt, period.endAt);
+      return xlsxResponse(createWeeklyXlsx(reservationsXlsx(reservations), `${period.startDate} a ${period.lastDate}`, generatedAt), `villa-valrosa-reservas-${week}.xlsx`);
+    }
+    if (format === "xlsx" && type === "activities") {
+      const activities = await loadActivities(period.startAt, period.endAt);
+      return xlsxResponse(createWeeklyXlsx(activitiesXlsx(activities), `${period.startDate} a ${period.lastDate}`, generatedAt), `villa-valrosa-atividades-${week}.xlsx`);
+    }
+    if (format === "xlsx" && type === "payments") {
+      const payments = await loadPayments(period.startAt, period.endAt);
+      return xlsxResponse(createWeeklyXlsx(paymentsXlsx(payments), `${period.startDate} a ${period.lastDate}`, generatedAt), `villa-valrosa-pagamentos-${week}.xlsx`);
+    }
+    if (format === "xlsx" && type === "contacts") {
+      const contacts = await loadContactLogs(period.startAt, period.endAt);
+      return xlsxResponse(createWeeklyXlsx(contactsXlsx(contacts), `${period.startDate} a ${period.lastDate}`, generatedAt), `villa-valrosa-contactos-${week}.xlsx`);
+    }
     if (format === "csv" && type === "reservations") {
       const reservations = await loadReservations(period.startAt, period.endAt);
       return csvResponse(reservationsCsv(reservations), `villa-valrosa-reservas-${week}.csv`);

@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { currentLuandaIsoWeek, getWeeklyPeriod } from "@/lib/weekly-export";
 
 type ExportKind = "reservations" | "payments" | "contacts" | "activities";
+type ExportFormat = "csv" | "xlsx";
+type ExportAction = `${ExportKind}:${ExportFormat}`;
 
-const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-palm-soft disabled:cursor-wait disabled:opacity-60";
+const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-palm-soft disabled:cursor-wait disabled:opacity-60";
 
 export default function ExportsSection() {
   const [week, setWeek] = useState("");
-  const [busy, setBusy] = useState<ExportKind | "">("");
+  const [busy, setBusy] = useState<ExportAction | "">("");
   const [message, setMessage] = useState("");
   const period = getWeeklyPeriod(week);
 
@@ -17,11 +19,12 @@ export default function ExportsSection() {
     setWeek(currentLuandaIsoWeek());
   }, []);
 
-  async function download(kind: ExportKind) {
-    setBusy(kind);
+  async function download(kind: ExportKind, format: ExportFormat) {
+    const action: ExportAction = `${kind}:${format}`;
+    setBusy(action);
     setMessage("");
     try {
-      const params = new URLSearchParams({ week, format: "csv", type: kind });
+      const params = new URLSearchParams({ week, format, type: kind });
       const response = await fetch(`/api/admin/exports?${params.toString()}`, { cache: "no-store" });
       if (!response.ok) {
         const data = await response.json().catch(() => null);
@@ -32,7 +35,7 @@ export default function ExportsSection() {
       const link = document.createElement("a");
       link.href = objectUrl;
       const fileLabel = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : kind === "contacts" ? "contactos" : "atividades";
-      link.download = `villa-valrosa-${fileLabel}-${week}.csv`;
+      link.download = `villa-valrosa-${fileLabel}-${week}.${format}`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -44,11 +47,25 @@ export default function ExportsSection() {
     }
   }
 
+  function downloadButtons(kind: ExportKind) {
+    const label = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : kind === "contacts" ? "contactos" : "atividades";
+    const xlsxAction: ExportAction = `${kind}:xlsx`;
+    const csvAction: ExportAction = `${kind}:csv`;
+    return <div className="mt-5 grid w-full gap-2 sm:grid-cols-[1fr_auto]">
+      <button type="button" disabled={!period || busy !== ""} onClick={() => void download(kind, "xlsx")} className={`${buttonClass} w-full text-center`}>
+        {busy === xlsxAction ? "A preparar Excel…" : `Descarregar Excel · ${label}`}
+      </button>
+      <button type="button" disabled={!period || busy !== ""} onClick={() => void download(kind, "csv")} className="min-h-11 rounded border border-sand-deep bg-paper px-4 py-2.5 text-sm font-medium text-brown transition-colors hover:bg-sand/40 disabled:cursor-wait disabled:opacity-60">
+        {busy === csvAction ? "A preparar…" : "CSV"}
+      </button>
+    </div>;
+  }
+
   return <section className="space-y-6">
     <header>
       <p className="font-meta text-[10px] uppercase tracking-[.16em] text-gold">Arquivo operacional</p>
       <h2 className="mt-1 font-serif text-2xl text-brown">Exportações semanais</h2>
-      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone">Descarregue reservas, pagamentos, contactos e atividades de uma semana. As datas e horas dos ficheiros usam o fuso de Luanda.</p>
+      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone">Descarregue reservas, pagamentos, contactos e atividades por semana. O Excel inclui filtros, cabeçalho fixo e formatação para leitura; o CSV continua disponível. Datas e horas usam o fuso de Luanda.</p>
     </header>
 
     <div className="grid gap-5 xl:grid-cols-[minmax(260px,.7fr)_minmax(0,1.3fr)]">
@@ -62,39 +79,31 @@ export default function ExportsSection() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
-          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Excel formatado + CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Conversas e contactos</h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui data, cliente ou reserva, canal, assunto, nota operacional e autoria.</p>
-          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("contacts")} className={`${buttonClass} mt-5 w-full`}>
-            {busy === "contacts" ? "A preparar…" : "Descarregar contactos CSV"}
-          </button>
+          {downloadButtons("contacts")}
         </article>
 
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
-          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Excel formatado + CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Pagamentos registados</h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui reserva, método, valor, estado, referência e quem registou ou verificou.</p>
-          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("payments")} className={`${buttonClass} mt-5 w-full`}>
-            {busy === "payments" ? "A preparar…" : "Descarregar pagamentos CSV"}
-          </button>
+          {downloadButtons("payments")}
         </article>
 
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
-          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Excel formatado + CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Reservas criadas</h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui código, estado, quarto, modalidade, período, contacto do cliente e data de criação.</p>
-          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("reservations")} className={`${buttonClass} mt-5 w-full`}>
-            {busy === "reservations" ? "A preparar…" : "Descarregar reservas CSV"}
-          </button>
+          {downloadButtons("reservations")}
         </article>
 
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
-          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Ficheiro CSV</p>
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Excel formatado + CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Histórico de atividades</h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Inclui eventos de reserva e ações administrativas registados durante a semana.</p>
-          <button type="button" disabled={!period || busy !== ""} onClick={() => void download("activities")} className={`${buttonClass} mt-5 w-full`}>
-            {busy === "activities" ? "A preparar…" : "Descarregar atividades CSV"}
-          </button>
+          {downloadButtons("activities")}
         </article>
       </div>
     </div>
