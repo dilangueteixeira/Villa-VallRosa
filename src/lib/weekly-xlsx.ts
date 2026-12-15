@@ -46,11 +46,11 @@ function styleId(format: XlsxColumn["format"], striped: boolean): number {
 }
 
 function estimatedRowHeight(row: XlsxCell[], columns: XlsxColumn[]): number {
-  const lines = row.reduce((total, value, index) => {
+  const lines = row.reduce<number>((total, value, index) => {
     if (value === null || value === undefined) return total;
     const width = Math.max(8, columns[index]?.width ?? 18);
     const parts = String(value).split("\n");
-    return total + parts.reduce((sum, part) => sum + Math.max(1, Math.ceil(part.length / (width * 1.15))), 0);
+    return total + parts.reduce<number>((sum, part) => sum + Math.max(1, Math.ceil(part.length / (width * 1.15))), 0);
   }, 0);
   return Math.min(120, Math.max(24, Math.min(5, lines) * 18));
 }
