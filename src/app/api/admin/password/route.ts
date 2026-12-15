@@ -1,9 +1,12 @@
+import { botProtectionResponse } from "@/lib/bot-protection";
 import { isSameOrigin, privateJson, rateLimitResponse, readAdminSession, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Invalid request origin" }, { status: 403 });
+  const botProtection = await botProtectionResponse();
+  if (botProtection) return botProtection;
   const limited = await rateLimitResponse(request, "admin-set-password", 5, 900);
   if (limited) return privateJson({ error: "Demasiadas tentativas. Tente novamente mais tarde." }, { status: limited.status });
   const parsed = await readJsonBody<{ password?: unknown }>(request, 2048);

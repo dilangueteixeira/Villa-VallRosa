@@ -1,3 +1,4 @@
+import { botProtectionResponse } from "@/lib/bot-protection";
 import { isSameOrigin, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
@@ -6,6 +7,8 @@ const recoveryMessage = "Se existir uma conta autorizada com esse email, receber
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Pedido de origem inválida." }, { status: 403 });
+  const botProtection = await botProtectionResponse();
+  if (botProtection) return botProtection;
   const limited = await rateLimitResponse(request, "admin-password-recovery", 3, 900);
   if (limited) return limited;
 

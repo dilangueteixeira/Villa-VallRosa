@@ -1,9 +1,12 @@
+import { botProtectionResponse } from "@/lib/bot-protection";
 import { adminSessionCookie, isSameOrigin, rateLimitResponse, readJsonBody } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return Response.json({ error: "Invalid request origin" }, { status: 403 });
+  const botProtection = await botProtectionResponse();
+  if (botProtection) return botProtection;
   const limited = await rateLimitResponse(request, "admin-login", 6, 900);
   if (limited) return limited;
 

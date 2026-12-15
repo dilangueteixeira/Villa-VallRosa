@@ -1,9 +1,12 @@
+import { botProtectionResponse } from "@/lib/bot-protection";
 import { adminSessionCookie, isSameOrigin, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Invalid request origin" }, { status: 403 });
+  const botProtection = await botProtectionResponse();
+  if (botProtection) return botProtection;
   const limited = await rateLimitResponse(request, "admin-activate", 10, 900);
   if (limited?.status === 429) {
     return privateJson({ error: "Demasiadas tentativas. Volte a tentar mais tarde." }, {

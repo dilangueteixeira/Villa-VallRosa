@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { botProtectionResponse } from "@/lib/bot-protection";
 import { supabaseRpc } from "@/lib/supabase-server";
 import { dispatchReservationNotifications } from "@/lib/telegram";
 import { dispatchCustomerReservationEmails } from "@/lib/customer-email";
@@ -21,6 +22,8 @@ type BookingRequest = {
 };
 
 export async function POST(request: Request) {
+  const botProtection = await botProtectionResponse();
+  if (botProtection) return botProtection;
   const limited = await rateLimitResponse(request, "booking-create", 5, 3600);
   if (limited) return limited;
   const parsed = await readJsonBody<BookingRequest>(request, 10 * 1024);
