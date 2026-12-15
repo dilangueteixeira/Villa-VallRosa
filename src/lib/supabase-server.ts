@@ -3,6 +3,19 @@ import "server-only";
 const baseUrl = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const secretKey = process.env.SUPABASE_SECRET_KEY;
 const legacyServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const DEFAULT_SUPABASE_TIMEOUT_MS = 10_000;
+
+function supabaseTimeoutMs(): number {
+  const configured = Number(process.env.SUPABASE_REQUEST_TIMEOUT_MS);
+  return Number.isInteger(configured) && configured >= 1_000 && configured <= 30_000
+    ? configured
+    : DEFAULT_SUPABASE_TIMEOUT_MS;
+}
+
+function supabaseRequestSignal(signal?: AbortSignal): AbortSignal {
+  const timeout = AbortSignal.timeout(supabaseTimeoutMs());
+  return signal ? AbortSignal.any([signal, timeout]) : timeout;
+}
 
 export function supabaseAdminConfig() {
   const serviceKey = secretKey ?? legacyServiceRoleKey;
@@ -10,15 +23,28 @@ export function supabaseAdminConfig() {
   return { baseUrl, serviceKey, legacyServiceRole: !secretKey };
 }
 
-export async function supabaseRpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
-  const { baseUrl, serviceKey, legacyServiceRole } = supabaseAdminConfig();
-  const headers = new Headers({ "Content-Type": "application/json", apikey: serviceKey });
+export function supabaseAdminHeaders(initial?: HeadersInit): Headers {
+  const { serviceKey, legacyServiceRole } = supabaseAdminConfig();
+  const headers = new Headers(initial);
+  headers.set("apikey", serviceKey);
   if (legacyServiceRole) headers.set("Authorization", `Bearer ${serviceKey}`);
+  else headers.delete("Authorization");
+  return headers;
+}
+
+export async function supabaseRpc<T>(
+  name: string,
+  args: Record<string, unknown>,
+  options: { signal?: AbortSignal } = {},
+): Promise<T> {
+  const { baseUrl } = supabaseAdminConfig();
+  const headers = supabaseAdminHeaders({ "Content-Type": "application/json" });
   const response = await fetch(`${baseUrl}/rest/v1/rpc/${name}`, {
     method: "POST",
     headers,
     body: JSON.stringify(args),
     cache: "no-store",
+    signal: supabaseRequestSignal(options.signal),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) {
@@ -30,16 +56,14 @@ export async function supabaseRpc<T>(name: string, args: Record<string, unknown>
 }
 
 export async function supabaseRest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const { baseUrl, serviceKey, legacyServiceRole } = supabaseAdminConfig();
-  const headers = new Headers(init.headers);
-  headers.set("apikey", serviceKey);
-  if (legacyServiceRole) headers.set("Authorization", `Bearer ${serviceKey}`);
-  else headers.delete("Authorization");
+  const { baseUrl } = supabaseAdminConfig();
+  const headers = supabaseAdminHeaders(init.headers);
   if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   const response = await fetch(`${baseUrl}/rest/v1/${path}`, {
     ...init,
     headers,
     cache: "no-store",
+    signal: supabaseRequestSignal(init.signal ?? undefined),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) throw new Error(typeof body?.message === "string" ? body.message : "Supabase request failed");

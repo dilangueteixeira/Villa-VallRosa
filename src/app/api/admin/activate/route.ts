@@ -1,9 +1,17 @@
-import { adminSessionCookie, isSameOrigin, privateJson, readJsonBody, safeErrorTag } from "@/lib/request-security";
+import { adminSessionCookie, isSameOrigin, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return privateJson({ error: "Invalid request origin" }, { status: 403 });
+  const limited = await rateLimitResponse(request, "admin-activate", 10, 900);
+  if (limited?.status === 429) {
+    return privateJson({ error: "Demasiadas tentativas. Volte a tentar mais tarde." }, {
+      status: 429,
+      headers: { "Retry-After": limited.headers.get("Retry-After") ?? "900" },
+    });
+  }
+  if (limited) return limited;
   const parsed = await readJsonBody<{ accessToken?: unknown; expiresIn?: unknown; type?: unknown }>(request, 12 * 1024);
   if ("response" in parsed) return privateJson(await parsed.response.json(), { status: parsed.response.status });
   const { accessToken, expiresIn, type } = parsed.data;

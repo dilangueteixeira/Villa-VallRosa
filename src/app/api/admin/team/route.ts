@@ -1,7 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { isReadOnlyAdminBypass, requireAdmin } from "@/lib/admin-auth";
 import { recordAdminAudit } from "@/lib/admin-audit";
 import { deleteSupabaseAuthUser, inviteSupabaseAuthUser, listSupabaseAuthUsers, updateSupabaseAuthUser, type SupabaseAuthUser } from "@/lib/supabase-auth-admin";
-import { supabaseRest } from "@/lib/supabase-server";
+import { supabaseRest, supabaseRpc } from "@/lib/supabase-server";
 import { isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
@@ -74,26 +75,57 @@ export async function POST(request: Request) {
     return privateJson({ error: "Aplique a migração do histórico administrativo no Supabase antes de enviar convites." }, { status: 503 });
   }
 
+  const lockToken = randomUUID();
+  let lockAcquired = false;
+  let preserveLockUntilExpiry = false;
+  let authMutationMayHaveCompleted = false;
+
   try {
+    const acquired = await supabaseRpc<boolean>("try_acquire_admin_team_mutation_lock", { p_lock_token: lockToken });
+    if (!acquired) return privateJson({ error: "Outra alteração da equipa está em curso. Tente novamente em instantes." }, { status: 409 });
+    lockAcquired = true;
+
     const existing = (await listSupabaseAuthUsers()).find(user => user.email?.toLowerCase() === email);
     if (existing) return privateJson({ error: "Já existe uma conta Supabase com esse email. Não foi enviado novo convite." }, { status: 409 });
 
+    authMutationMayHaveCompleted = true;
     const invitation = await inviteSupabaseAuthUser(email, redirectTo);
     const invitedUser = "user" in (invitation as object) ? (invitation as unknown as { user: SupabaseAuthUser }).user : invitation;
     if (!invitedUser || !isUuid(invitedUser.id)) throw new Error("Supabase did not return the invited user id");
+    authMutationMayHaveCompleted = false;
     try {
       const appMetadata = { ...(invitedUser.app_metadata ?? {}), role, admin_active: true };
+      authMutationMayHaveCompleted = true;
       await updateSupabaseAuthUser(invitedUser.id, { app_metadata: appMetadata });
+      authMutationMayHaveCompleted = false;
       await recordAdminAudit(admin, "team_member_invited", "team_member", invitedUser.id, { email, role });
     } catch (error) {
-      await deleteSupabaseAuthUser(invitedUser.id).catch(() => undefined);
+      authMutationMayHaveCompleted = true;
+      try {
+        await deleteSupabaseAuthUser(invitedUser.id);
+        authMutationMayHaveCompleted = false;
+      } catch (rollbackError) {
+        preserveLockUntilExpiry = true;
+        console.error("Admin invite rollback failed", safeErrorTag(rollbackError));
+      }
       throw error;
     }
     return privateJson({ ok: true, email, role }, { status: 201 });
   } catch (error) {
-    console.error("Admin team invite failed", safeErrorTag(error));
     const status = (error as Error & { status?: number }).status;
+    if (typeof status === "number" && status >= 400 && status < 500) authMutationMayHaveCompleted = false;
+    if (authMutationMayHaveCompleted) preserveLockUntilExpiry = true;
+    console.error("Admin team invite failed", safeErrorTag(error));
+    const errorCode = (error as Error & { code?: string }).code;
+    if (errorCode === "PGRST202" || errorCode === "42883") {
+      return privateJson({ error: "Aplique a migração de segurança da equipa no Supabase antes de alterar funções." }, { status: 503 });
+    }
     return privateJson({ error: status === 422 ? "O Supabase não aceitou o convite. Verifique o email e as configurações de email." : "Não foi possível convidar esta pessoa." }, { status: status === 422 ? 409 : 503 });
+  } finally {
+    if (lockAcquired && !preserveLockUntilExpiry) {
+      await supabaseRpc<void>("release_admin_team_mutation_lock", { p_lock_token: lockToken })
+        .catch(error => console.error("Admin team mutation lock release failed", safeErrorTag(error)));
+    }
   }
 }
 
@@ -112,7 +144,16 @@ export async function PATCH(request: Request) {
     return privateJson({ error: "Indique uma conta e uma alteração válida." }, { status: 400 });
   }
 
+  const lockToken = randomUUID();
+  let lockAcquired = false;
+  let preserveLockUntilExpiry = false;
+  let authMutationMayHaveCompleted = false;
+
   try {
+    const acquired = await supabaseRpc<boolean>("try_acquire_admin_team_mutation_lock", { p_lock_token: lockToken });
+    if (!acquired) return privateJson({ error: "Outra alteração da equipa está em curso. Tente novamente em instantes." }, { status: 409 });
+    lockAcquired = true;
+
     const users = (await listSupabaseAuthUsers()).filter(isManagedUser);
     const target = users.find(user => user.id === id);
     if (!target) return privateJson({ error: "Conta de equipa não encontrada." }, { status: 404 });
@@ -133,7 +174,9 @@ export async function PATCH(request: Request) {
 
     const previousMetadata = target.app_metadata ?? {};
     const nextMetadata = { ...previousMetadata, role: nextRole, admin_active: nextActive };
+    authMutationMayHaveCompleted = true;
     await updateSupabaseAuthUser(target.id, { app_metadata: nextMetadata });
+    authMutationMayHaveCompleted = false;
     const action = nextRole !== currentRole ? "team_member_role_changed" : nextActive ? "team_member_activated" : "team_member_deactivated";
     try {
       await recordAdminAudit(admin, action, "team_member", target.id, {
@@ -144,12 +187,29 @@ export async function PATCH(request: Request) {
         active: nextActive,
       });
     } catch (error) {
-      await updateSupabaseAuthUser(target.id, { app_metadata: previousMetadata }).catch(rollbackError => console.error("Admin team change rollback failed", safeErrorTag(rollbackError)));
+      authMutationMayHaveCompleted = true;
+      try {
+        await updateSupabaseAuthUser(target.id, { app_metadata: previousMetadata });
+        authMutationMayHaveCompleted = false;
+      } catch (rollbackError) {
+        preserveLockUntilExpiry = true;
+        console.error("Admin team change rollback failed", safeErrorTag(rollbackError));
+      }
       throw error;
     }
     return privateJson({ ok: true, member: memberSummary({ ...target, app_metadata: nextMetadata }, admin.id) });
   } catch (error) {
+    if (authMutationMayHaveCompleted) preserveLockUntilExpiry = true;
     console.error("Admin team update failed", safeErrorTag(error));
+    const errorCode = (error as Error & { code?: string }).code;
+    if (errorCode === "PGRST202" || errorCode === "42883") {
+      return privateJson({ error: "Aplique a migração de segurança da equipa no Supabase antes de alterar funções." }, { status: 503 });
+    }
     return privateJson({ error: "Não foi possível atualizar a conta da equipa." }, { status: 503 });
+  } finally {
+    if (lockAcquired && !preserveLockUntilExpiry) {
+      await supabaseRpc<void>("release_admin_team_mutation_lock", { p_lock_token: lockToken })
+        .catch(error => console.error("Admin team mutation lock release failed", safeErrorTag(error)));
+    }
   }
 }

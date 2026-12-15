@@ -1,6 +1,6 @@
 import { isReadOnlyAdminBypass, requireReservationStaff } from "@/lib/admin-auth";
 import { isIsoDateTime, isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
-import { supabaseAdminConfig, supabaseRpc } from "@/lib/supabase-server";
+import { supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -28,9 +28,8 @@ function cleanSearch(value: string | null) {
 }
 
 async function fetchContactLogs(url: string) {
-  const { serviceKey } = supabaseAdminConfig();
   const response = await fetch(url, {
-    headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, Prefer: "count=exact" },
+    headers: supabaseAdminHeaders({ Prefer: "count=exact" }),
     cache: "no-store",
     signal: AbortSignal.timeout(12000),
   });

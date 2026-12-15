@@ -1,5 +1,5 @@
 import "server-only";
-import { supabaseAdminConfig } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders } from "@/lib/supabase-server";
 
 export type SupabaseAuthUser = {
   id: string;
@@ -14,17 +14,14 @@ export type SupabaseAuthUser = {
 };
 
 async function authAdminRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const { baseUrl, serviceKey } = supabaseAdminConfig();
+  const { baseUrl } = supabaseAdminConfig();
+  const headers = new Headers(init.headers);
+  if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   const response = await fetch(`${baseUrl}/auth/v1/${path}`, {
     ...init,
-    headers: {
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
-      ...(init.body ? { "Content-Type": "application/json" } : {}),
-      ...init.headers,
-    },
+    headers: supabaseAdminHeaders(headers),
     cache: "no-store",
-    signal: AbortSignal.timeout(8000),
+    signal: init.signal ?? AbortSignal.timeout(8000),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) {

@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/admin-auth";
-import { supabaseAdminConfig } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders } from "@/lib/supabase-server";
 import { privateJson, safeErrorTag } from "@/lib/request-security";
 
 export const dynamic = "force-dynamic";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   if (!await requireAdmin(request)) return privateJson({ error: "Unauthorized" }, { status: 401 });
   try {
-    const { baseUrl, serviceKey } = supabaseAdminConfig();
+    const { baseUrl } = supabaseAdminConfig();
     const now = new Date();
     const today = dateInLuanda(now);
     const tomorrow = shiftDate(today, 1);
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const count = async (table: string, filters: Record<string, string>) => {
       const params = new URLSearchParams({ select: "id", ...filters });
       const response = await fetch(`${baseUrl}/rest/v1/${table}?${params}`, {
-        headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, Prefer: "count=exact", Range: "0-0" }, cache: "no-store",
+        headers: supabaseAdminHeaders({ Prefer: "count=exact", Range: "0-0" }), cache: "no-store", signal: AbortSignal.timeout(12000),
       });
       if (!response.ok) throw new Error("Could not load overview");
       const value = response.headers.get("content-range")?.split("/")[1];

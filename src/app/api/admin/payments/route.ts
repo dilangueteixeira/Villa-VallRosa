@@ -1,6 +1,6 @@
 import { isReadOnlyAdminBypass, requireAdmin } from "@/lib/admin-auth";
 import { isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
-import { supabaseAdminConfig, supabaseRpc } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
 import { dispatchPaymentNotifications } from "@/lib/telegram";
 
 export const dynamic = "force-dynamic";
@@ -31,9 +31,9 @@ type PaymentRow = {
 };
 
 async function fetchPayments(url: string) {
-  const { baseUrl, serviceKey } = supabaseAdminConfig();
+  const { baseUrl } = supabaseAdminConfig();
   const response = await fetch(url, {
-    headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, Prefer: "count=exact" },
+    headers: supabaseAdminHeaders({ Prefer: "count=exact" }),
     cache: "no-store",
     signal: AbortSignal.timeout(12000),
   });

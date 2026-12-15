@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { privateJson, rateLimitResponse, safeErrorTag } from "@/lib/request-security";
-import { supabaseAdminConfig } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders } from "@/lib/supabase-server";
 import { formatLuandaDateTime, getWeeklyPeriod, weeklyContactChannelLabel, weeklyContactDirectionLabel, weeklyEntityLabel, weeklyEventLabel, weeklyPaymentStatusLabel, weeklyStatusLabel, type WeeklyActivity, type WeeklyContactLog, type WeeklyExportData, type WeeklyPayment, type WeeklyReservation } from "@/lib/weekly-export";
 import { createWeeklyXlsx, type XlsxTable } from "@/lib/weekly-xlsx";
 
@@ -76,7 +76,7 @@ type ContactLogRow = {
 class ExportLimitError extends Error {}
 
 async function queryAll<T>(resource: string, filters: URLSearchParams): Promise<T[]> {
-  const { baseUrl, serviceKey } = supabaseAdminConfig();
+  const { baseUrl } = supabaseAdminConfig();
   const rows: T[] = [];
 
   for (let offset = 0; ; offset += PAGE_SIZE) {
@@ -84,7 +84,7 @@ async function queryAll<T>(resource: string, filters: URLSearchParams): Promise<
     params.set("limit", String(PAGE_SIZE));
     params.set("offset", String(offset));
     const response = await fetch(`${baseUrl}/rest/v1/${resource}?${params.toString()}`, {
-      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+      headers: supabaseAdminHeaders(),
       cache: "no-store",
       signal: AbortSignal.timeout(12000),
     });

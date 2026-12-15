@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { isReadOnlyAdminBypass, requireAdmin } from "@/lib/admin-auth";
 import { isIsoDateTime, isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
-import { supabaseAdminConfig, supabaseRpc } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -53,9 +53,9 @@ function customerSummary(row: CustomerRow) {
 }
 
 async function fetchRows<T>(path: string): Promise<T[]> {
-  const { baseUrl, serviceKey } = supabaseAdminConfig();
+  const { baseUrl } = supabaseAdminConfig();
   const response = await fetch(`${baseUrl}/rest/v1/${path}`, {
-    headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    headers: supabaseAdminHeaders(),
     cache: "no-store",
     signal: AbortSignal.timeout(12000),
   });

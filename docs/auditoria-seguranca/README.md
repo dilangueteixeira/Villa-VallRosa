@@ -50,6 +50,10 @@ Estados de controlo: `PASS`, `FAIL`, `PARTIAL`, `NOT VERIFIED`, `NOT APPLICABLE`
 
 Findings usam IDs sequenciais `SEC-001`, `SEC-002`, etc. Um finding deve conter pelo menos: estado de confirmação, confiança, severidade, localização, evidência redigida, causa, impacto, recomendação e forma segura de validação. Não colocar segredos ou dados reais de clientes em exemplos.
 
+## Acompanhamento das correções
+
+O estado e as dependências para remediar SEC-001–SEC-011 estão em [correcoes.md](correcoes.md). O registo distingue código local, migrations ainda não aplicadas, ações do proprietário e validação pendente.
+
 ## Limites atuais
 
 O dossier foi criado dentro do repositório local `Villa-VallRosa`. Até agora a auditoria consultou apenas ficheiros locais; não confirma a configuração Vercel, a base Supabase remota, o estado das credenciais rodadas ou os controlos das contas de fornecedores. O relatório antigo `docs/SECURITY-AUDIT.md` é histórico e não deve ser tratado como avaliação atual.

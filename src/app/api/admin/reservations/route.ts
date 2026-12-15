@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { isReadOnlyAdminBypass, requireAdmin, requireReservationStaff } from "@/lib/admin-auth";
-import { supabaseAdminConfig, supabaseRpc } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
 import { dispatchReservationNotifications } from "@/lib/telegram";
 import { dispatchCustomerReservationEmails } from "@/lib/customer-email";
 import { canRequestReservationUpdate } from "@/lib/reservation-permissions.mjs";
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   if (!await requireReservationStaff(request)) return privateJson({ error: "Unauthorized" }, { status: 401 });
   try {
-    const { baseUrl, serviceKey } = supabaseAdminConfig();
+    const { baseUrl } = supabaseAdminConfig();
     const params = new URLSearchParams({ select: "id,booking_code,room_id,stay_mode,stay_period,guest_count,guest_name,guest_email,guest_phone,guest_notes,status,hold_until,created_at,rooms(name)", order: "created_at.desc", limit: "20", offset: "0" });
     const requestUrl = new URL(request.url);
     const requestedId = requestUrl.searchParams.get("id");
@@ -81,7 +81,7 @@ export async function GET(request: Request) {
       params.set("stay_period", `ov.[${startDate}T00:00:00+01:00,${endDate}T23:59:59+01:00]`);
     }
     if (["created_at", "stay_period", "booking_code"].includes(sort ?? "")) params.set("order", `${sort}.${direction}`);
-    const response = await fetch(`${baseUrl}/rest/v1/reservations?${params}`, { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, Prefer: "count=exact" }, cache: "no-store" });
+    const response = await fetch(`${baseUrl}/rest/v1/reservations?${params}`, { headers: supabaseAdminHeaders({ Prefer: "count=exact" }), cache: "no-store", signal: AbortSignal.timeout(12000) });
     const body = await response.json().catch(() => null);
     if (!response.ok) throw new Error(typeof body?.message === "string" ? body.message : "Could not load reservations");
     const count = response.headers.get("content-range")?.split("/")[1];
