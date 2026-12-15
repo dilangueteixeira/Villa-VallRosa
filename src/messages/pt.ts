@@ -184,5 +184,18 @@ export const pt = {
     title: "Os nossos parceiros",
     subtitle: "Empresas e marcas que partilham a nossa visão de qualidade e hospitalidade.",
   },
+  newsletter: {
+    kicker: "Novidades do resort",
+    title: "Receba notícias da Villa ValRosa",
+    intro: "Promoções, eventos e novidades do resort, diretamente no seu email.",
+    emailLabel: "Endereço de email",
+    emailPlaceholder: "nome@exemplo.com",
+    consent: "Aceito receber por email novidades, promoções e informações sobre eventos do Villa ValRosa.",
+    withdrawal: "Pode pedir o cancelamento da subscrição através da página de contactos.",
+    submit: "Subscrever",
+    submitting: "A registar…",
+    success: "A sua inscrição ficou registada. Obrigado pelo interesse.",
+    error: "Não foi possível registar a inscrição. Tente novamente mais tarde.",
+  },
 };
 export type Dictionary = typeof pt;

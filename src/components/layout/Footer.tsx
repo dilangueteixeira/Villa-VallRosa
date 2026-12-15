@@ -6,6 +6,7 @@ import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/messages/pt";
 import { getPublicSiteSettings } from "@/lib/public-settings";
 import { Logo } from "./Logo";
+import { NewsletterSignup } from "./NewsletterSignup";
 
 export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const site = await getPublicSiteSettings();
@@ -78,6 +79,9 @@ export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
 <li className="flex items-start gap-2"><span className="font-medium text-brown font-meta text-xs uppercase tracking-wider">{t.contact.labels.social}:</span><span className="flex flex-wrap gap-x-3 gap-y-1">{site.social.map((s) => (<a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className={link}>{s.name}</a>))}</span></li>
           </ul>
         </div>
+      </div>
+      <div className="mx-auto mt-12 max-w-6xl border-t border-sand-deep/70 px-5 pt-10 sm:px-8">
+        <NewsletterSignup locale={locale} copy={t.newsletter} source="footer" compact />
       </div>
     </footer>
   );

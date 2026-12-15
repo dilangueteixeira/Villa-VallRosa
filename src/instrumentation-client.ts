@@ -7,5 +7,6 @@ initBotId({
     { path: "/api/admin/forgot-password", method: "POST" },
     { path: "/api/admin/activate", method: "POST" },
     { path: "/api/admin/password", method: "POST" },
+    { path: "/api/newsletter", method: "POST" },
   ],
 });

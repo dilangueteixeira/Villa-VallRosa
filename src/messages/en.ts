@@ -186,4 +186,17 @@ export const en: Dictionary = {
     title: "Our Partners",
     subtitle: "Companies and brands that share our vision of quality and hospitality.",
   },
+  newsletter: {
+    kicker: "Resort news",
+    title: "News from Villa ValRosa",
+    intro: "Promotions, events and resort updates, sent straight to your inbox.",
+    emailLabel: "Email address",
+    emailPlaceholder: "name@example.com",
+    consent: "I agree to receive Villa ValRosa news, promotions and event information by email.",
+    withdrawal: "You can request to unsubscribe through our contact page.",
+    submit: "Subscribe",
+    submitting: "Submitting…",
+    success: "Your signup has been recorded. Thank you for your interest.",
+    error: "We couldn't record your signup. Please try again later.",
+  },
 };

@@ -115,6 +115,9 @@ export async function dispatchCustomerReservationEmails(limit = 10, reservationI
           text,
           html: `<!doctype html><html lang="pt"><body style="margin:0;background:#f8f4ec;color:#302116;font-family:Arial,sans-serif"><main style="max-width:600px;margin:32px auto;padding:32px;background:#fffdf8;border:1px solid #e8dcc7"><p style="margin:0 0 20px;color:#987044;font-size:12px;letter-spacing:2px;text-transform:uppercase">Resort Villa ValRosa</p><h1 style="margin:0 0 12px;font-family:Georgia,serif;font-size:28px;font-weight:400">${escapeHtml(heading)}</h1><p style="margin:0 0 24px;line-height:1.6;color:#786a5a">Olá${payload.guest_name ? ` ${escapeHtml(payload.guest_name)}` : ""}. ${escapeHtml(explanation)}</p><table style="width:100%;border-collapse:collapse;border-top:1px solid #e8dcc7;border-bottom:1px solid #e8dcc7">${htmlRows}</table><p style="margin:24px 0 0;color:#786a5a;font-size:12px">Mensagem automática sobre o seu pedido. Guarde este email para consultar os dados da reserva.</p></main></body></html>`,
           messageId: `<villa-valrosa-reservation-${item.id}@mail.villa-valrosa>`,
+          ...(config.host.toLowerCase() === "smtp.resend.com"
+            ? { headers: { "Resend-Idempotency-Key": `reservation-email/${item.event_type}/${item.id}` } }
+            : {}),
         });
         await supabaseRest(`reservation_email_outbox?id=eq.${encodeURIComponent(item.id)}`, {
           method: "PATCH",

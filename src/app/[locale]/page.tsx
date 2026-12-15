@@ -8,6 +8,7 @@ import { barPhotos, poolPhotos, restaurantPhotos } from "@/config/photos";
 import { formatKz } from "@/lib/format";
 import { getPublicStayModes } from "@/lib/public-settings";
 import { PartnersSection } from "@/components/sections/PartnersSection";
+import { NewsletterSignup } from "@/components/layout/NewsletterSignup";
 
 export const generateMetadata = makeMetadata("home");
 
@@ -142,6 +143,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       <PartnersSection locale={locale} t={t} withDivider={false} />
+      <section className="bg-paper py-[var(--section-space)]">
+        <Container>
+          <NewsletterSignup locale={locale} copy={t.newsletter} source="home" />
+        </Container>
+      </section>
     </>
   );
 }

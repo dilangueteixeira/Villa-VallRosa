@@ -12,6 +12,7 @@ const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-center text-sm fo
 export default function ExportsSection() {
   const [week, setWeek] = useState("");
   const [busy, setBusy] = useState<ExportAction | "">("");
+  const [newsletterBusy, setNewsletterBusy] = useState(false);
   const [message, setMessage] = useState("");
   const period = getWeeklyPeriod(week);
 
@@ -47,6 +48,30 @@ export default function ExportsSection() {
     }
   }
 
+  async function downloadNewsletter() {
+    setNewsletterBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/newsletter", { cache: "no-store" });
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(typeof data?.error === "string" ? data.error : "Não foi possível descarregar a lista.");
+      }
+      const objectUrl = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = "villa-valrosa-newsletter-subscritos.csv";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Não foi possível descarregar a lista.");
+    } finally {
+      setNewsletterBusy(false);
+    }
+  }
+
   function downloadButtons(kind: ExportKind) {
     const label = kind === "reservations" ? "reservas" : kind === "payments" ? "pagamentos" : kind === "contacts" ? "contactos" : "atividades";
     const xlsxAction: ExportAction = `${kind}:xlsx`;
@@ -78,6 +103,15 @@ export default function ExportsSection() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
+          <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Contactos com consentimento</p>
+          <h3 className="mt-2 font-serif text-xl text-brown">Newsletter</h3>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Descarregue os emails inscritos e importe o CSV na Resend quando o domínio de envio estiver verificado.</p>
+          <button type="button" disabled={newsletterBusy || busy !== ""} onClick={() => void downloadNewsletter()} className={`${buttonClass} mt-5 w-full`}>
+            {newsletterBusy ? "A preparar CSV…" : "Descarregar lista · CSV"}
+          </button>
+        </article>
+
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
           <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Excel formatado + CSV</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Conversas e contactos</h3>
