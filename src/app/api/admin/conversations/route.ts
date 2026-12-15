@@ -1,6 +1,6 @@
 import { isReadOnlyAdminBypass, requireReservationStaff } from "@/lib/admin-auth";
 import { isIsoDateTime, isSameOrigin, isUuid, privateJson, rateLimitResponse, readJsonBody, safeErrorTag } from "@/lib/request-security";
-import { supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
+import { supabaseAdminConfig, supabaseAdminHeaders, supabaseRpc } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
