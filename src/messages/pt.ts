@@ -191,7 +191,7 @@ export const pt = {
     emailLabel: "Endereço de email",
     emailPlaceholder: "nome@exemplo.com",
     consent: "Aceito receber por email novidades, promoções e informações sobre eventos do Villa ValRosa.",
-    withdrawal: "Pode pedir o cancelamento da subscrição através da página de contactos.",
+    withdrawal: "Pode cancelar a subscrição através da ligação incluída em cada email ou da página de contactos.",
     submit: "Subscrever",
     submitting: "A registar…",
     success: "A sua inscrição ficou registada. Obrigado pelo interesse.",

@@ -193,7 +193,7 @@ export const en: Dictionary = {
     emailLabel: "Email address",
     emailPlaceholder: "name@example.com",
     consent: "I agree to receive Villa ValRosa news, promotions and event information by email.",
-    withdrawal: "You can request to unsubscribe through our contact page.",
+    withdrawal: "You can unsubscribe using the link in each email or through our contact page.",
     submit: "Subscribe",
     submitting: "Submitting…",
     success: "Your signup has been recorded. Thank you for your interest.",

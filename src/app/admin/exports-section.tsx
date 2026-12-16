@@ -6,7 +6,6 @@ import { currentLuandaIsoWeek, getWeeklyPeriod } from "@/lib/weekly-export";
 type ExportKind = "reservations" | "payments" | "contacts" | "activities";
 type ExportFormat = "csv" | "xlsx";
 type ExportAction = `${ExportKind}:${ExportFormat}`;
-
 const buttonClass = "min-h-11 rounded bg-palm px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-palm-soft disabled:cursor-wait disabled:opacity-60";
 
 export default function ExportsSection() {
@@ -106,7 +105,7 @@ export default function ExportsSection() {
         <article className="flex flex-col items-start border border-sand-deep/80 bg-paper p-5">
           <p className="font-meta text-[10px] uppercase tracking-[.14em] text-gold">Contactos com consentimento</p>
           <h3 className="mt-2 font-serif text-xl text-brown">Newsletter</h3>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Descarregue os emails inscritos e importe o CSV na Resend quando o domínio de envio estiver verificado.</p>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone">Descarregue os emails inscritos com consentimento ativo. Para redigir e enviar campanhas, use a secção Newsletter.</p>
           <button type="button" disabled={newsletterBusy || busy !== ""} onClick={() => void downloadNewsletter()} className={`${buttonClass} mt-5 w-full`}>
             {newsletterBusy ? "A preparar CSV…" : "Descarregar lista · CSV"}
           </button>

@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState, type ChangeEvent, 
 import TeamSection from "./team-section";
 import ActivitySection from "./activity-section";
 import ExportsSection from "./exports-section";
+import NewsletterSection from "./newsletter-section";
 import CustomersSection from "./customers-section";
 import PaymentsSection from "./payments-section";
 import SettingsSection from "./settings-section";
@@ -14,7 +15,7 @@ type Reservation = { id: string; booking_code: string; room_id: string; stay_mod
 type RoomBlock = { id: string; room_id: string; blocked_period: string; reason: string | null; created_at: string; rooms?: { name: string } | null };
 type Overview = { pending: number; occupiedToday: number; upcoming: number; bookableRooms: number; telegramConfigured: boolean; paymentsConfigured: boolean };
 type AuditEvent = { id: number; event_type: string; details: Record<string, unknown>; actor_id: string | null; created_at: string };
-type Section = "overview" | "reservations" | "calendar" | "rooms" | "menu" | "customers" | "payments" | "team" | "activity" | "exports" | "settings";
+type Section = "overview" | "reservations" | "calendar" | "rooms" | "menu" | "customers" | "payments" | "team" | "activity" | "exports" | "newsletter" | "settings";
 const field = "mt-1 min-h-10 w-full rounded border border-sand-deep bg-paper px-3 text-sm text-ink";
 
 export default function AdminPage() {
@@ -310,6 +311,7 @@ export default function AdminPage() {
     { id: "payments", label: "Pagamentos" },
     { id: "team", label: "Equipa e permissões" }, { id: "activity", label: "Histórico de atividades" },
     { id: "exports", label: "Exportações semanais" },
+    { id: "newsletter", label: "Newsletter" },
     { id: "settings", label: "Configurações" },
   ];
   const visibleNav = role === "admin" ? nav : nav.filter(item => item.id === "reservations" || item.id === "calendar");
@@ -372,6 +374,7 @@ export default function AdminPage() {
         {section === "team" && role === "admin" && <TeamSection canWrite={!authBypassed||canWrite}/>}
         {section === "activity" && role === "admin" && <ActivitySection/>}
         {section === "exports" && role === "admin" && <ExportsSection/>}
+        {section === "newsletter" && role === "admin" && <NewsletterSection/>}
         {section === "settings" && role === "admin" && <SettingsSection canWrite={!authBypassed||canWrite}/>}
       </div>
     </div>
