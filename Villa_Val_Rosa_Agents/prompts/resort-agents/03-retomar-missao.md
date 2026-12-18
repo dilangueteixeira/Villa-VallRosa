@@ -1,0 +1,2 @@
+# Colar depois de interrupção/limite
+Atua como Diretor Técnico. Lê AGENTS.md, TASKS, DECISIONS, CHANGELOG e último checkpoint; confirma branch, status e diff, trabalho dos agentes e testes realizados. Não repitas trabalho confirmado, não sobrescrevas mudanças próprias ou do utilizador. Retoma apenas o último ticket autorizado a partir do próximo passo seguro. Se faltar checkpoint ou autorização, reconstrói o estado por leitura e pede esclarecimento. Atualiza registo no fim. Não inicies publicação ou ações remotas.
